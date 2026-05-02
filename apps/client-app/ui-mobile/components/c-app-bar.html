@@ -1,0 +1,41 @@
+<!-- COMPONENT: AppBar (Frosted Glass, scroll-aware) -->
+<header class="fixed top-0 left-0 right-0 z-50 px-4 py-3" id="app-bar" data-purpose="app-bar">
+  <nav id="app-bar-nav"
+    class="glass-nav rounded-2xl px-4 py-2 flex items-center justify-between text-white transition-all duration-200">
+    <!-- Logo + Wordmark -->
+    <div class="flex items-center gap-2">
+      <img
+        alt="Marda Logo"
+        class="w-8 h-8 rounded-lg shadow-sm"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqFqQuhVXhY9skSBRbY9ihzq59ekqjIcZaSiCXQ0Miykh8dPp4E0dPxKyrJpC_kyV71OiZ5j0Awxk-V0tGe1wEcAonYNEsG-Q-3i8UQ5cdE8rfRxb8dZ4OefraER3P4UwwE2AN8slTbbP5xhCcaNqvjeXmOtOhloSvX9sO7TBZ63Zrdmi67O4SYYBFwRzg8-Ad74CVVGGWH7C2WJLIF0Ko-cemWN3y0LnlL6jjYGnMRAIucQN7IAsj3TODNp33EVkje7-Kb61Ipck"
+      />
+      <span class="font-bold text-lg tracking-tight">Marda Tour</span>
+    </div>
+    <!-- Actions -->
+    <div class="flex items-center gap-4">
+      <button aria-label="เปลี่ยนภาษา" class="p-1">
+        <i data-lucide="globe" class="w-6 h-6"></i>
+      </button>
+      <button aria-label="การแจ้งเตือน" class="p-1 relative">
+        <i data-lucide="bell" class="w-6 h-6"></i>
+        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Scroll-aware: frosted glass → solid forest
+  (function () {
+    const bar = document.getElementById('app-bar-nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 260) {
+        bar.classList.remove('glass-nav');
+        bar.classList.add('bg-forest-green');
+      } else {
+        bar.classList.add('glass-nav');
+        bar.classList.remove('bg-forest-green');
+      }
+    });
+  })();
+</script>

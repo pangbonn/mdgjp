@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Marda Tour - สัมผัสความงามป่าไทย</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'forest-green': '#1A3C2E',
+            'earth-brown': '#5C4033',
+            'primary-green': '#2d5a27',
+            'mist': '#f0f4f2',
+          },
+          borderRadius: {
+            'xl-custom': '16px',
+            '2xl-custom': '24px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-glass-effects">
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-white font-sans text-slate-800">
+<!-- BEGIN: MainHeader -->
+<header class="fixed top-0 left-0 right-0 z-50 px-4 py-3" data-purpose="app-bar">
+<nav class="glass-nav rounded-2xl px-4 py-2 flex items-center justify-between text-white">
+<div class="flex items-center gap-2">
+<img alt="Marda Logo" class="w-8 h-8 rounded-lg shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqFqQuhVXhY9skSBRbY9ihzq59ekqjIcZaSiCXQ0Miykh8dPp4E0dPxKyrJpC_kyV71OiZ5j0Awxk-V0tGe1wEcAonYNEsG-Q-3i8UQ5cdE8rfRxb8dZ4OefraER3P4UwwE2AN8slTbbP5xhCcaNqvjeXmOtOhloSvX9sO7TBZ63Zrdmi67O4SYYBFwRzg8-Ad74CVVGGWH7C2WJLIF0Ko-cemWN3y0LnlL6jjYGnMRAIucQN7IAsj3TODNp33EVkje7-Kb61Ipck"/>
+<span class="font-bold text-lg tracking-tight">Marda Tour</span>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="Language Switcher" class="p-1">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<button aria-label="Notifications" class="p-1 relative">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+</button>
+</div>
+</nav>
+</header>
+<!-- END: MainHeader -->
+<main>
+<!-- BEGIN: HeroSection -->
+<section class="relative h-[340px]" data-purpose="hero-banner">
+<div class="absolute inset-0">
+<img alt="Lush Thai Forest" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlKbrUIWFcuUujk2QqIXqVc6a3bULe1d6u0J9Fk7Hgw2xuVxILynioGAvxHu40mQc1bVzI8Smle4MLI1bIv9-_RibPC0O1wNf81fTCKGmk5lT3zI8UVgNzJztUK6eMdeU3FunDxxTOjKUjTXA85JCZRo3X4qeK0og0q-oSM5XInJpjmSffR0cbUIUeM4J8FuCIsko7kmVSEL-YAPvL74oHklndchVI1pvx1guSM7US564pY_P8dEWrx8aaTJwZOfThNRWyOYHysJQ"/>
+<div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-white"></div>
+</div>
+<div class="relative pt-24 px-6">
+<div class="inline-flex items-center gap-1 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-red-600 mb-3 shadow-sm">
+<span>🔴● กำลังฮิต: ดอยหลวงเชียงดาว</span>
+</div>
+<h1 class="text-3xl font-extrabold text-white leading-tight drop-shadow-lg">
+          สัมผัสความงาม <span class="text-green-300">ป่าไทย</span> ✨ <br/>ในมุมที่ไม่เคยเห็น
+        </h1>
+</div>
+<!-- Search Bar -->
+<div class="absolute -bottom-6 left-0 right-0 px-6">
+<div class="bg-white rounded-2xl shadow-xl p-2 flex items-center border border-slate-100">
+<div class="flex-1 flex items-center px-3">
+<svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<input class="border-none focus:ring-0 text-sm w-full bg-transparent" placeholder="ค้นหาทริปเดินป่า, น้ำตก..." type="text"/>
+</div>
+<button class="bg-primary-green text-white px-6 py-2.5 rounded-xl font-bold text-sm transition-transform active:scale-95">
+            ค้นหา
+          </button>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: TrustBar -->
+<section class="mt-12 bg-forest-green py-6" data-purpose="trust-bar">
+<div class="grid grid-cols-4 gap-2 px-2 text-center">
+<div class="flex flex-col items-center">
+<div class="text-white font-bold text-sm">2,400+</div>
+<div class="text-[10px] text-green-200 uppercase">ทริป</div>
+</div>
+<div class="flex flex-col items-center border-l border-white/10">
+<svg class="h-4 w-4 text-green-400 mb-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div class="text-[10px] text-white">ผ่านการรับรอง</div>
+</div>
+<div class="flex flex-col items-center border-l border-white/10">
+<div class="text-white font-bold text-sm">98%</div>
+<div class="text-[10px] text-green-200 uppercase">success</div>
+</div>
+<div class="flex flex-col items-center border-l border-white/10">
+<svg class="h-4 w-4 text-green-400 mb-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div class="text-[10px] text-white">ประกันทุกทริป</div>
+</div>
+</div>
+</section>
+<!-- END: TrustBar -->
+<!-- BEGIN: PopularTours -->
+<section class="py-8" data-purpose="popular-tours">
+<div class="px-6 mb-4 flex justify-between items-end">
+<h2 class="text-xl font-bold text-slate-800">ทัวร์ยอดนิยม</h2>
+<a class="text-primary-green text-sm font-semibold" href="#">ดูทั้งหมด</a>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar gap-4 px-6">
+<!-- Tour Card 1 -->
+<div class="min-w-[200px] bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden">
+<div class="relative h-32">
+<img alt="ดอยอินทนนท์" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZAFYHwQwpXu5yOQkf3gjaPd6lGq9hBIN-CH__kvvh3bEBuFz_kVhvAnq0QHnUiBKGJBO6yNdMioQq6A51RhCaNKE4CWTh_QhuszOW3Zc9XW-HSI_yutPKHtW6oRLsNg8qgGtCrK9aOc5iUjzmA-g9yrZ2jmdikfnii62LLH0AkFgdZgBVkvTE7iRVMXVgVpMzwkybXXUn2xYMeZWv7w_OakwBLE0WCzGmHppxw6sWR9XGG-k9e8oDFzHoINN5tF0WYPriLUCRoYE"/>
+<span class="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">🔥 ยอดนิยม</span>
+</div>
+<div class="p-3">
+<h3 class="font-bold text-sm truncate">ดอยอินทนนท์</h3>
+<div class="flex items-center gap-1 mt-1">
+<span class="text-yellow-400 text-xs">★</span>
+<span class="text-xs font-bold text-slate-600">4.9</span>
+<span class="text-[10px] text-slate-400 ml-1">เชียงใหม่</span>
+</div>
+<div class="mt-2 text-primary-green font-bold text-sm">฿2,900<span class="text-[10px] text-slate-400 font-normal">/คน</span></div>
+</div>
+</div>
+<!-- Tour Card 2 -->
+<div class="min-w-[200px] bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden">
+<div class="relative h-32">
+<img alt="เขาใหญ่" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6nBlkSsbVewRSBMuVCQbbaWma-lzmKGxot-r1A5hds2W_IKJI7CaPLusDkopPBgPFgL1RdOc-8XQgfMRM3tHtLKboaAGQtzf60EgQHR9xKVV5ICx1EWuRCbHHRGd9w9od_4_GBjHElkpNDP7-3g-g5rrWhdb2-hlI-hXMw-llole7sbM9QpUiKpRiOkpWJwNXoAapnCSvbrcrK0UAPNCb3bIDngEjThKJmmdar8D45pg5HVNTssl4t8nXIFwqS_ioFuogCKK7Yww"/>
+<span class="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">🔥 ยอดนิยม</span>
+</div>
+<div class="p-3">
+<h3 class="font-bold text-sm truncate">อุทยานแห่งชาติเขาใหญ่</h3>
+<div class="flex items-center gap-1 mt-1">
+<span class="text-yellow-400 text-xs">★</span>
+<span class="text-xs font-bold text-slate-600">4.8</span>
+<span class="text-[10px] text-slate-400 ml-1">นครราชสีมา</span>
+</div>
+<div class="mt-2 text-primary-green font-bold text-sm">฿1,500<span class="text-[10px] text-slate-400 font-normal">/คน</span></div>
+</div>
+</div>
+<!-- Tour Card 3 -->
+<div class="min-w-[200px] bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden">
+<div class="relative h-32">
+<img alt="เอราวัณ" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARxKyJkoz6P_jifdzriMub1m7U9aeP3Z_9G149DWPwLfUyLbSlvEH2eB5zGAW-whAt9o4eSEQcaRvNVgdIUvlb-2QnNE-jqsazVf3NhA_GDqqaUo3vcBZA81jYDfVF3ps8lTEas6f6Y9OkCoPpdITmrdd4_bq8M_nxp7NrRLPkYBfBSffi-HwP8qNuW8QCkk-CjZZXoO_xlB3Q0qb0kVS4IO-elrOvfgzgexj4pZKQE57R2VbtVPzgx-muBm8sVv-Wx-GxC1iv0E8"/>
+<span class="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">🔥 ยอดนิยม</span>
+</div>
+<div class="p-3">
+<h3 class="font-bold text-sm truncate">น้ำตกเอราวัณ</h3>
+<div class="flex items-center gap-1 mt-1">
+<span class="text-yellow-400 text-xs">★</span>
+<span class="text-xs font-bold text-slate-600">4.7</span>
+<span class="text-[10px] text-slate-400 ml-1">กาญจนบุรี</span>
+</div>
+<div class="mt-2 text-primary-green font-bold text-sm">฿1,200<span class="text-[10px] text-slate-400 font-normal">/คน</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: PopularTours -->
+<!-- BEGIN: Categories -->
+<section class="px-6 py-6 bg-mist/50" data-purpose="categories-grid">
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-white p-3 rounded-2xl-custom shadow-sm border border-slate-50 flex flex-col items-center">
+<div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mb-2">🏔️</div>
+<span class="text-[11px] font-bold text-slate-700">เดินป่า</span>
+</div>
+<div class="bg-white p-3 rounded-2xl-custom shadow-sm border border-slate-50 flex flex-col items-center">
+<div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mb-2">🤿</div>
+<span class="text-[11px] font-bold text-slate-700">ดำน้ำ</span>
+</div>
+<div class="bg-white p-3 rounded-2xl-custom shadow-sm border border-slate-50 flex flex-col items-center">
+<div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mb-2">⛺</div>
+<span class="text-[11px] font-bold text-slate-700">แคมปิ้ง</span>
+</div>
+<div class="bg-white p-3 rounded-2xl-custom shadow-sm border border-slate-50 flex flex-col items-center">
+<div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mb-2">🧗</div>
+<span class="text-[11px] font-bold text-slate-700">ผจญภัย</span>
+</div>
+<div class="bg-white p-3 rounded-2xl-custom shadow-sm border border-slate-50 flex flex-col items-center">
+<div class="w-10 h-10 bg-cyan-100 rounded-full flex items-center justify-center mb-2">🏖️</div>
+<span class="text-[11px] font-bold text-slate-700">ทะเล</span>
+</div>
+<div class="bg-white p-3 rounded-2xl-custom shadow-sm border border-slate-50 flex flex-col items-center">
+<div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center mb-2">🌿</div>
+<span class="text-[11px] font-bold text-slate-700">ธรรมชาติ</span>
+</div>
+</div>
+</section>
+<!-- END: Categories -->
+<!-- BEGIN: UrgencySection -->
+<section class="px-6 py-8" data-purpose="urgency-seats">
+<h2 class="text-lg font-bold text-slate-800 mb-4">🔴 ที่นั่งใกล้เต็ม! จองก่อนที่นั่งหมด</h2>
+<div class="space-y-4">
+<!-- Urgent Item 1 -->
+<div class="flex gap-4 bg-white p-2 rounded-2xl border border-red-100 shadow-sm items-center">
+<img alt="ทริป" class="w-20 h-20 rounded-xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA54r1RYZY-1A8bMdO6IMHmMDvn1jjMmb1wxjbGshe_PTE76fxY1RG8cln1XVwu2NNOBKp3DXyAwZLYyY9UNlrE0fY1SdHpIF2SNeSYfEmo9drMZ-f-dxxjNa_Lq-M_lQyymblPBtjy2n5JhEGw_Z8TEVeXXZGlth6sVQuif1cYKQOnO9-J1lb9MNArtlCU-m1-7-8JIM6ebFnDCSaoal3-XmOpBkxZ-u9MoPIZo7A5UHePDWqL3VDdyVXagC36pYXVyEehJwF8IY"/>
+<div class="flex-1">
+<h4 class="font-bold text-sm">พิชิตยอดเขาเทวดา</h4>
+<span class="text-red-500 font-bold text-[10px] block mt-1">⚡ เหลือ 3 ที่!</span>
+<div class="flex justify-between items-center mt-2">
+<span class="text-primary-green font-bold text-xs">฿1,850</span>
+<button class="bg-red-500 text-white px-3 py-1 rounded-lg text-[10px] font-bold">จองด่วน</button>
+</div>
+</div>
+</div>
+<!-- Urgent Item 2 -->
+<div class="flex gap-4 bg-white p-2 rounded-2xl border border-red-100 shadow-sm items-center">
+<img alt="ทริป" class="w-20 h-20 rounded-xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-U-Tb3llOKicvJiwelldu8LaES_x92wllRPTjdxC_jBczaKellmVq5LTcmRogWkdBc_ZbIkpRdRn_CnXJkYzCmeJLPErmGJQNSzMef9jBGCmVhXPOyBLiD1P911-07fmGztkobvg35pU2qKVNC-NY8fyghGEmYzbc_JYvMpCiYhfs4tyrVo1YobyNz3FYwXfr25Oj7cYgfIjtxmMXYBYsl_SuDbAH5nukyHIcYAPkyOCQw13GjfGTbLr2MCUtgvuFW5Q_q2cEeFM"/>
+<div class="flex-1">
+<h4 class="font-bold text-sm">สำรวจถ้ำแม่ละนา</h4>
+<span class="text-red-500 font-bold text-[10px] block mt-1">⚡ เหลือ 5 ที่!</span>
+<div class="flex justify-between items-center mt-2">
+<span class="text-primary-green font-bold text-xs">฿2,400</span>
+<button class="bg-red-500 text-white px-3 py-1 rounded-lg text-[10px] font-bold">จองด่วน</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: UrgencySection -->
+<!-- BEGIN: EarlyBirdCountdown -->
+<section class="px-6 py-4" data-purpose="early-bird">
+<div class="bg-earth-brown rounded-3xl-custom p-6 text-white relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+            🔥 EARLY BIRD จองก่อน ราคาพิเศษ!
+          </h3>
+<div class="flex items-center gap-3">
+<div class="flex flex-col items-center">
+<div class="bg-white/20 w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold">18</div>
+<span class="text-[10px] mt-1 opacity-70">ชั่วโมง</span>
+</div>
+<span class="text-xl font-bold">:</span>
+<div class="flex flex-col items-center">
+<div class="bg-white/20 w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold">15</div>
+<span class="text-[10px] mt-1 opacity-70">นาที</span>
+</div>
+<span class="text-xl font-bold">:</span>
+<div class="flex flex-col items-center">
+<div class="bg-white/20 w-12 h-12 rounded-xl flex items-center justify-center text-xl font-bold">30</div>
+<span class="text-[10px] mt-1 opacity-70">วินาที</span>
+</div>
+</div>
+</div>
+<!-- Background Leaf Pattern Style decoration -->
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<svg fill="currentColor" height="120" viewbox="0 0 24 24" width="120"><path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"></path></svg>
+</div>
+</div>
+</section>
+<!-- END: EarlyBirdCountdown -->
+<!-- BEGIN: CustomerReviews -->
+<section class="py-8" data-purpose="customer-reviews">
+<h2 class="px-6 text-lg font-bold text-slate-800 mb-4">รีวิวจากลูกค้า ❤️</h2>
+<div class="flex overflow-x-auto hide-scrollbar gap-4 px-6">
+<!-- Review Card 1 -->
+<div class="min-w-[280px] bg-mist p-4 rounded-2xl shadow-sm">
+<div class="flex items-center gap-3 mb-3">
+<img alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEfiN5zh0x-h4pbG7h_DK4gcb1wTKXJUfytPjUE7oMCn2gu2z5HdlwrCsUENVXmlPLSMxGLzE5wRpJQNsA3wqk4ugeJHLZFNBPBqrvTMqkawN2HZOmVTSN88qsPITHuHZAFdyZWvmqyT8m_Apeb-BJDONbZyNRzRbNw-ioJwYnA2GG4A68blY6j25Kt01Kasc9RvGlzRAKsPKcVGDjbCyzk48Pr7uYnYuCpSaycG8N9Fs9ZMKM3z3_cvr3P6QdWC8233hzujB8hfM"/>
+<div>
+<div class="text-sm font-bold">คุณกนกวรรณ</div>
+<div class="flex text-yellow-400 text-[10px]">★★★★★</div>
+</div>
+</div>
+<div class="text-[11px] text-slate-500 italic mb-2">ทริป: ดอยอินทนนท์</div>
+<p class="text-xs text-slate-700 leading-relaxed">
+            "ประทับใจมากค่ะ ไกด์ดูแลดีมาก ข้อมูลแน่น ปลอดภัยหายห่วง ไว้จะมาใช้บริการอีกแน่นอนค่ะ"
+          </p>
+</div>
+<!-- Review Card 2 -->
+<div class="min-w-[280px] bg-mist p-4 rounded-2xl shadow-sm">
+<div class="flex items-center gap-3 mb-3">
+<img alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnmMIVilzdCyD5JtSCZMRtXI0rLxvxzjNBSvNjueo6GXXVtNG_AjQxqr8TxkLIHeQihXoRA3cZYjbwTykuDDfpbRajxELM8GtAJ16lJ2oOLWvzIOWOoQwTVy4SUITOfG3seP3NB56Zi4kpxTbyAfZ9rTMtfC9CbZ3MAIsZmmox1wypBqMjP5CpO0Wl_NhiS6Xjlbm5shiV3OVlochaGoKQ5yP3nIX8ggFGFv66WIvdeANZ8qKtVKBXX1INIvyCCxnB_6FGNF265dc"/>
+<div>
+<div class="text-sm font-bold">คุณสมชาย</div>
+<div class="flex text-yellow-400 text-[10px]">★★★★★</div>
+</div>
+</div>
+<div class="text-[11px] text-slate-500 italic mb-2">ทริป: เขาใหญ่</div>
+<p class="text-xs text-slate-700 leading-relaxed">
+            "เป็นการเปิดประสบการณ์ใหม่ที่คุ้มค่ามาก จัดการทริปได้เป็นระบบมากครับ แนะนำเพื่อนๆเลย"
+          </p>
+</div>
+</div>
+</section>
+<!-- END: CustomerReviews -->
+<!-- BEGIN: WhyMarda -->
+<section class="bg-forest-green text-white px-6 py-10 mt-6" data-purpose="why-marda">
+<h2 class="text-center text-xl font-bold mb-8">ทำไมต้องเลือก Marda Tour?</h2>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center shrink-0">
+            🛡️
+          </div>
+<div>
+<h4 class="font-bold text-sm">ความปลอดภัยสูงสุด</h4>
+<p class="text-xs text-white/70">อุปกรณ์มาตรฐานโลก พร้อมประกันอุบัติเหตุทุกทริป</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center shrink-0">
+            🧭
+          </div>
+<div>
+<h4 class="font-bold text-sm">ไกด์มืออาชีพ</h4>
+<p class="text-xs text-white/70">ผู้เชี่ยวชาญท้องถิ่นที่ผ่านการฝึกอบรมระดับสากล</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center shrink-0">
+            🌍
+          </div>
+<div>
+<h4 class="font-bold text-sm">ท่องเที่ยวอย่างยั่งยืน</h4>
+<p class="text-xs text-white/70">เราใส่ใจสิ่งแวดล้อมและสนับสนุนชุมชนท้องถิ่น</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: WhyMarda -->
+<!-- BEGIN: Partners -->
+<section class="py-10 bg-white" data-purpose="partners-section">
+<h3 class="text-center text-slate-400 text-xs font-bold uppercase tracking-widest mb-6">พาร์ทเนอร์ที่ไว้วางใจ</h3>
+<div class="flex justify-around items-center grayscale opacity-50 px-6">
+<img alt="Partner 1" class="h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2SrJ7tzcMH9KpkT1NzQMA1vexdkC1zUWYJp-fFEDyQ3jMrpQ1a6HFTgJowjtMD7XOwt7SNp4Uu3ak8-uO1WJ5T2qfRjW3P1c1UGSJcFbLTJJfQDXCkexsLdDt2f3RoVdIT_ZkKLkSlJK8XlPss8gnCL75HhtYW_X1fCssBaBluaHsp24RfzuWvKX8JZgB9AguLhm1IMbI7X7PHvodEmIwxblikyv1ijZ2w19Xn8HHmlrlZAvkxxJjQMXRLbd-1Lj6RjXGfhYSmiw"/>
+<img alt="Partner 2" class="h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA67G8eIPZyLcTT-ZvK05gFdirl19CqxS8nY2EmBURARftD_NFp3DMIDAxB0w6lDIVHhWnkGLft-z6GuUyoTBuCtaGg4kXS6o47HmborwSRPZAgdQMiaTTPfXgLZ10pAJ8fkbm8dEQvggkcScJouoGRESsKY1SjDYVui4EXiCWsdd4mHBlamLSLwNpBd4CVBBQFG085mrmVKcGVJRz3p2juCpWQitBy2fRYBG8Qk_IQw76EAQeud2MXXZf339rx7B6kjt7y7reYhvU"/>
+<img alt="Partner 3" class="h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3sgbdROW8oD__UDIfJAR1MryLjTWro2rI4qRJD0IggzIWDKTZYmPXgsLBW_gCvl92jHXu8PKa4qwnYjM3B68m-5Ar0YU8_u9DgHd6mYSoKiqSpm8TR_hU0KkTMEwei_VaBlLTks3GVWGVVwd0zODJLTxs7jMHKHtRompKu4svKc-sVmjhNObfEIPS9tjevExK_QA--d8eqX9etpTyDIFe9k5vhvrjlL2F2bcmlnKbBOBJkPMvLDhyAisCyu205K3YUk5oPimBR_s"/>
+<img alt="Partner 4" class="h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwdfUYqX3_gvXyyVzHAa0EeEHAJecovUEs2cECdmN16QQPtdy4YBPpwBMmkr9WrOwXzu8C-dtZltofuHRuHEaUISssPUWsqkrmJya1JCnZ3Znk9-x_bi419wMBdQxWRHit0eoj3s6L0Afccki4KgxpRaZ3JyRS09rgAVyVtIXPf-WwrlEBDZXseyJp8JfrEIzoEQA0xj6uTG7uNjQ35I6cBbEJaahPCi3BTHB4bLM9OkkKnug7KwyfpR5BHltVyJ-63Xh0BeCTIrY"/>
+</div>
+</section>
+<!-- END: Partners -->
+</main>
+<!-- BEGIN: FooterNavigation -->
+<footer class="pb-10 pt-4 bg-slate-50 border-t border-slate-100">
+<div class="px-6 text-center text-[10px] text-slate-400">
+      © 2024 Marda Tour Adventure Thailand. All rights reserved.
+    </div>
+</footer>
+<!-- END: FooterNavigation -->
+<!-- Bottom Nav Bar (Mobile Design) -->
+<div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-100 h-16 flex justify-around items-center px-6 z-50">
+<button class="flex flex-col items-center text-primary-green">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px] font-bold">หน้าแรก</span>
+</button>
+<button class="flex flex-col items-center text-slate-400">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px]">การจอง</span>
+</button>
+<button class="flex flex-col items-center text-slate-400">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px]">สิ่งที่ชอบ</span>
+</button>
+<button class="flex flex-col items-center text-slate-400">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px]">บัญชี</span>
+</button>
+</div>
+</body></html>

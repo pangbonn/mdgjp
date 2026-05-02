@@ -1,0 +1,44 @@
+<!-- COMPONENT: Hero Banner + SearchBar -->
+<!-- Psychology: Emotional appeal (ภาพป่า), Urgency (hot badge), Cognitive Load↓ (search ชัดเจน) -->
+<section class="relative h-[340px]" data-purpose="hero-banner">
+  <!-- Background Image -->
+  <div class="absolute inset-0">
+    <img
+      alt="Lush Thai Forest"
+      class="w-full h-full object-cover"
+      src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlKbrUIWFcuUujk2QqIXqVc6a3bULe1d6u0J9Fk7Hgw2xuVxILynioGAvxHu40mQc1bVzI8Smle4MLI1bIv9-_RibPC0O1wNf81fTCKGmk5lT3zI8UVgNzJztUK6eMdeU3FunDxxTOjKUjTXA85JCZRo3X4qeK0og0q-oSM5XInJpjmSffR0cbUIUeM4J8FuCIsko7kmVSEL-YAPvL74oHklndchVI1pvx1guSM7US564pY_P8dEWrx8aaTJwZOfThNRWyOYHysJQ"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-white"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative pt-24 px-6">
+    <!-- Hot Badge (Urgency) -->
+    <div class="inline-flex items-center gap-1 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-red-600 mb-3 shadow-sm">
+      <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+      <span>กำลังฮิต: ดอยหลวงเชียงดาว</span>
+    </div>
+    <!-- Headline -->
+    <h1 class="text-3xl font-extrabold text-white leading-tight drop-shadow-lg">
+      สัมผัสความงาม <span class="text-green-300">ป่าไทย</span> ✨<br/>
+      ในมุมที่ไม่เคยเห็น
+    </h1>
+  </div>
+
+  <!-- Search Bar (floating over gradient) -->
+  <div class="absolute -bottom-6 left-0 right-0 px-6">
+    <div class="bg-white rounded-2xl shadow-xl p-2 flex items-center border border-slate-100">
+      <div class="flex-1 flex items-center gap-2 px-3">
+        <i data-lucide="search" class="w-5 h-5 text-slate-400 shrink-0"></i>
+        <input
+          class="border-none focus:ring-0 text-sm w-full bg-transparent"
+          placeholder="ค้นหาทริปเดินป่า, น้ำตก..."
+          type="text"
+        />
+      </div>
+      <button class="bg-primary-green text-white px-6 py-2.5 rounded-xl font-bold text-sm transition-transform active:scale-95">
+        ค้นหา
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>รายการทัวร์เดินป่าไทย (Light Mode) - TrekThai</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@100..700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2D5A27",
+                        "forest": "#1B3329",
+                        "leaf": "#4F772D",
+                        "earth": "#936639",
+                        "accent-green": "#3E8E41",
+                        "charcoal": "#333333",
+                        "light-bg": "#F9F9F9",
+                        "light-card": "#FFFFFF",
+                        "light-border": "#E5E7EB",
+                    },
+                    fontFamily: {
+                        "display": ["Anuphan", "Plus Jakarta Sans", "sans-serif"],
+                        "sans": ["Anuphan", "Plus Jakarta Sans", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Anuphan', sans-serif; background-color: #F9F9F9; color: #333333; }
+        .sticky-sidebar { position: sticky; top: 100px; }
+        input[type='range']::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #2D5A27;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .aspect-4-3 { aspect-ratio: 4 / 3; }#view-grid:checked ~ .tour-container { @apply grid-cols-1 md:grid-cols-2 xl:grid-cols-3; }
+        #view-list:checked ~ .tour-container { @apply grid-cols-1 space-y-4; }
+        #view-list:checked ~ .tour-container .tour-card { @apply flex-row h-auto min-h-[260px]; }
+        #view-list:checked ~ .tour-container .tour-card .card-img-wrapper { @apply w-1/3 min-w-[300px] h-full; }
+        #view-list:checked ~ .tour-container .tour-card .card-content { @apply flex-row flex-1 p-8; }
+        #view-list:checked ~ .tour-container .tour-card .card-info { @apply flex-1 pr-6 border-r border-gray-100; }
+        #view-list:checked ~ .tour-container .tour-card .card-action { @apply w-64 pl-6 flex flex-col justify-center items-end text-right; }
+        #view-list:checked ~ .tour-container .tour-card .cta-button { @apply w-full mt-4; }#view-grid:checked ~ .controls .label-grid { @apply bg-primary text-white; }
+        #view-list:checked ~ .controls .label-list { @apply bg-primary text-white; }
+    </style>
+</head>
+<body class="bg-light-bg text-charcoal">
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-light-border px-6 md:px-20 py-4">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="text-primary size-8">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 4L4 44H44L24 4Z" fill="currentColor" opacity="0.2"></path>
+<path d="M24 12L12 36H36L24 12Z" fill="currentColor"></path>
+</svg>
+</div>
+<span class="text-2xl font-bold tracking-tight text-charcoal">TrekThai</span>
+</div>
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-sm font-semibold hover:text-primary transition-colors text-gray-600" href="#">ทัวร์ยอดนิยม</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors text-gray-600" href="#">กางเต็นท์</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors text-gray-600" href="#">หมวดหมู่เดินป่า</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors text-gray-600" href="#">ทริปเปิดใหม่</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="hidden sm:block text-sm font-bold px-4 py-2 text-gray-600 hover:text-charcoal transition-colors">เข้าสู่ระบบ</button>
+<button class="text-sm font-bold px-6 py-2.5 rounded-full bg-primary text-white hover:bg-leaf transition-all shadow-md">สมัครสมาชิก</button>
+</div>
+</div>
+</header>
+<section class="bg-white border-b border-light-border py-12 px-6">
+<div class="max-w-7xl mx-auto">
+<div class="mb-8">
+<h1 class="text-4xl font-extrabold text-charcoal mb-2">พบ 128 ทัวร์ทั่วไทย</h1>
+<p class="text-gray-500">สำรวจเส้นทางเดินป่าที่ดีที่สุด คัดสรรมาเพื่อคุณโดยเฉพาะ</p>
+</div>
+<div class="flex flex-wrap gap-3 mb-10">
+<button class="px-5 py-2 rounded-full bg-primary text-white font-bold text-sm shadow-sm">ทั้งหมด</button>
+<button class="px-5 py-2 rounded-full bg-white border border-light-border text-gray-600 hover:border-primary hover:text-primary transition-all text-sm">เชียงใหม่</button>
+<button class="px-5 py-2 rounded-full bg-white border border-light-border text-gray-600 hover:border-primary hover:text-primary transition-all text-sm">กางเต็นท์</button>
+<button class="px-5 py-2 rounded-full bg-white border border-light-border text-gray-600 hover:border-primary hover:text-primary transition-all text-sm">พิชิตยอดเขา</button>
+<button class="px-5 py-2 rounded-full bg-white border border-light-border text-gray-600 hover:border-primary hover:text-primary transition-all text-sm">กาญจนบุรี</button>
+</div>
+<div class="relative max-w-3xl">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+<input class="w-full pl-12 pr-4 py-4 bg-white border-light-border border rounded-2xl focus:ring-2 focus:ring-primary focus:border-primary text-charcoal placeholder:text-gray-400 shadow-sm" placeholder="ค้นหาชื่อทริป สถานที่ หรือจังหวัด..." type="text"/>
+</div>
+</div>
+</section>
+<main class="max-w-7xl mx-auto px-6 py-10">
+<div class="flex flex-col lg:row gap-8 lg:flex-row">
+<aside class="w-full lg:w-72 flex-shrink-0">
+<div class="sticky-sidebar space-y-6">
+<div class="bg-white p-6 rounded-2xl border border-light-border shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-bold text-charcoal flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">tune</span> ตัวกรอง
+                        </h3>
+<button class="text-xs text-primary font-bold">ล้างทั้งหมด</button>
+</div>
+<div class="mb-8">
+<p class="text-xs font-bold text-gray-400 mb-4 uppercase tracking-widest">สถานที่</p>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded bg-white border-gray-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-sm text-gray-600 group-hover:text-charcoal transition-colors">เชียงใหม่</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded bg-white border-gray-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-sm text-gray-600 group-hover:text-charcoal transition-colors">ตาก</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded bg-white border-gray-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-sm text-gray-600 group-hover:text-charcoal transition-colors">กาญจนบุรี</span>
+</label>
+</div>
+</div>
+<div class="mb-8">
+<p class="text-xs font-bold text-gray-400 mb-4 uppercase tracking-widest">ช่วงราคา (บาท)</p>
+<input class="w-full h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary mb-4" max="10000" min="1000" step="500" type="range"/>
+<div class="flex justify-between text-xs font-bold text-gray-500">
+<span>1,000</span>
+<span class="text-primary font-extrabold">฿5,000+</span>
+<span>10,000</span>
+</div>
+</div>
+<div class="mb-2">
+<p class="text-xs font-bold text-gray-400 mb-4 uppercase tracking-widest">ระยะเวลา</p>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-light-border text-xs font-bold bg-white text-gray-500 hover:border-primary hover:text-primary">1-2 วัน</button>
+<button class="px-3 py-1.5 rounded-lg border border-primary text-xs font-bold bg-primary/5 text-primary">3-5 วัน</button>
+<button class="px-3 py-1.5 rounded-lg border border-light-border text-xs font-bold bg-white text-gray-500 hover:border-primary hover:text-primary">5 วัน+</button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<div class="flex-1">
+<input checked="" class="hidden" id="view-grid" name="view-mode" type="radio"/>
+<input class="hidden" id="view-list" name="view-mode" type="radio"/>
+<div class="controls flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div class="flex flex-wrap items-center gap-3">
+<span class="text-sm text-gray-400 font-bold uppercase tracking-wider">ตัวเลือกปัจจุบัน:</span>
+<div class="flex items-center gap-2 bg-white border border-light-border text-gray-600 px-3 py-1 rounded-full text-xs font-bold shadow-sm">
+                        เชียงใหม่
+                        <button class="material-symbols-outlined text-sm hover:text-red-500">close</button>
+</div>
+<div class="flex items-center gap-2 bg-white border border-light-border text-gray-600 px-3 py-1 rounded-full text-xs font-bold shadow-sm">
+                        พิชิตยอดเขา
+                        <button class="material-symbols-outlined text-sm hover:text-red-500">close</button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex bg-white border border-light-border rounded-lg overflow-hidden shadow-sm">
+<label class="label-grid p-2 cursor-pointer transition-colors text-gray-400 hover:text-primary flex items-center justify-center" for="view-grid">
+<span class="material-symbols-outlined text-xl">grid_view</span>
+</label>
+<div class="w-px bg-light-border h-full"></div>
+<label class="label-list p-2 cursor-pointer transition-colors text-gray-400 hover:text-primary flex items-center justify-center" for="view-list">
+<span class="material-symbols-outlined text-xl">view_list</span>
+</label>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-sm text-gray-500 font-bold">เรียงตาม:</span>
+<select class="text-sm font-bold border-light-border rounded-lg bg-white focus:ring-primary focus:border-primary py-1.5 pr-8 pl-3">
+<option>แนะนำสำหรับคุณ</option>
+<option>ราคา: ต่ำ-สูง</option>
+<option>ราคา: สูง-ต่ำ</option>
+<option>คะแนนรีวิว</option>
+</select>
+</div>
+</div>
+</div>
+<div class="tour-container grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<div class="tour-card bg-white rounded-2xl overflow-hidden border border-light-border group hover:border-primary/30 hover:shadow-xl transition-all flex flex-col shadow-sm">
+<div class="card-img-wrapper relative aspect-4-3 overflow-hidden">
+<img alt="ดอยหลวงเชียงดาว" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWBoTAoTLKwFPDVmDLjbIfAyw0TQKGka6GmDL65T16nUb5nxqCGqH0m-cCnB-V0gj37zcd-6rs98vDlLWv3i7kirXG6Oc7ftgXhJ86Nc-jYXCP4XRU8NvFBJ3wgZMbat2G5YilsPcfnKu5v0Q-qwRvzVoPiyxGkYSpAjO0K5K9LCgfJKvuMSXtj8sgbFpcFfQexi67yCqc-aQ6j2IImIfDt7_-LrV4t4iWuA_YvqMhvt-ibYxCEF4F1qlFaxQi3lLm1YzQqnIh3LHg"/>
+<div class="absolute top-4 left-4 flex flex-col gap-2">
+<span class="bg-primary text-white text-[10px] font-bold px-3 py-1 rounded shadow-md uppercase tracking-wider">ยอดนิยม</span>
+<span class="bg-orange-500 text-white text-[10px] font-bold px-3 py-1 rounded shadow-md uppercase tracking-wider">-15% OFF</span>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full text-gray-600 flex items-center justify-center hover:bg-white hover:text-red-500 transition-all shadow-md">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="card-content p-6 flex-1 flex flex-col">
+<div class="card-info flex-1">
+<div class="flex items-center gap-3 text-xs font-bold text-gray-400 mb-3">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> เชียงใหม่</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 3 วัน 2 คืน</span>
+</div>
+<h3 class="text-lg font-bold text-charcoal mb-2 line-clamp-2">ทัวร์พิชิตยอดดอยหลวงเชียงดาว เส้นทางศึกษาธรรมชาติอ่างสลุง</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="flex text-amber-400">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+</div>
+<span class="text-xs font-bold text-gray-500">4.9 (128 คนจอง)</span>
+</div>
+</div>
+<div class="card-action mt-auto">
+<div class="mb-3">
+<span class="text-sm text-gray-400 line-through mr-2">฿5,000</span>
+<span class="text-2xl font-black text-charcoal">฿4,250</span>
+<span class="text-xs text-gray-400">/ท่าน</span>
+</div>
+<p class="text-xs font-bold text-red-500 mb-4 flex items-center gap-1">
+<span class="text-sm">🟠</span> เหลือ 3 ที่นั่งสุดท้าย
+                            </p>
+<button class="cta-button w-full py-3 bg-primary hover:bg-forest text-white font-bold rounded-xl transition-all tracking-wide shadow-md">ดูรายละเอียด</button>
+</div>
+</div>
+</div>
+<div class="tour-card bg-white rounded-2xl overflow-hidden border border-light-border group hover:border-primary/30 hover:shadow-xl transition-all flex flex-col shadow-sm">
+<div class="card-img-wrapper relative aspect-4-3 overflow-hidden">
+<img alt="ภูกระดึง" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqJJQoGurfBIqTUCBjuT66wY21aiftFiPd4jEJaiypVrx1_t0r9lAA6YO0M4bLubb-l1ohps_ko5RwfnbDnUywN3c7QH5GqnuGeEGBn37GFoctT9A8fJTQ3-oIgG3iF__BIrI5Bzh8sULdBVsQ5qj-NV4DB9xb9xo1pmssKIu6bSFAxYzZFL0wgNqk6TOOPE9QgylYkRS_Z4qSzbvBzXWTH4K3j8E67ZSx0pBZYYTPk8gtbjDA-2kbAtFYXm21M09El3h_NMfWqgpp"/>
+<div class="absolute top-4 left-4 flex flex-col gap-2">
+<span class="bg-primary text-white text-[10px] font-bold px-3 py-1 rounded shadow-md uppercase tracking-wider">ยอดนิยม</span>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full text-gray-600 flex items-center justify-center hover:bg-white hover:text-red-500 transition-all shadow-md">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="card-content p-6 flex-1 flex flex-col">
+<div class="card-info flex-1">
+<div class="flex items-center gap-3 text-xs font-bold text-gray-400 mb-3">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> เลย</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 3 วัน 2 คืน</span>
+</div>
+<h3 class="text-lg font-bold text-charcoal mb-2 line-clamp-2">อุทยานแห่งชาติภูกระดึง - พิชิตหลังคาเมืองเลย ตะลุยผาหล่มสัก</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="flex text-amber-400">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm">star_half</span>
+</div>
+<span class="text-xs font-bold text-gray-500">4.7 (2.5k คนจอง)</span>
+</div>
+</div>
+<div class="card-action mt-auto">
+<div class="mb-6">
+<span class="text-2xl font-black text-charcoal">฿2,500</span>
+<span class="text-xs text-gray-400">/ท่าน</span>
+</div>
+<button class="cta-button w-full py-3 bg-primary hover:bg-forest text-white font-bold rounded-xl transition-all tracking-wide shadow-md">ดูรายละเอียด</button>
+</div>
+</div>
+</div>
+<div class="tour-card bg-white rounded-2xl overflow-hidden border border-light-border group hover:border-primary/30 hover:shadow-xl transition-all flex flex-col shadow-sm">
+<div class="card-img-wrapper relative aspect-4-3 overflow-hidden">
+<img alt="เขาช้างเผือก" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV63AQvjTmSpkdlAQtH3OC2dyDPbR3D2X2gQzS-O-03RSpJVd8aLgZc0I_GkfMMN6xGTLjqPm2GU9DvlyM8PWVYJ_vWeG-4iUXl0n8QpWYauXycpNynOb8a72NT4t5TRwrFCuQBiwcyo0cdnknVcnjdcGeeKf-9vqD20AniLFfiO5cEGM5wOuPcAqe5ZL208Mm_fm9c0ONHPQ7Am2318jFS1gl3yYs0JLqRWfXAefWIZfm8OJAwy3ZdsZTMasKtyc6crkWzm4zzFF6"/>
+<div class="absolute top-4 left-4 flex flex-col gap-2">
+<span class="bg-orange-500 text-white text-[10px] font-bold px-3 py-1 rounded shadow-md uppercase tracking-wider">-20% OFF</span>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full text-gray-600 flex items-center justify-center hover:bg-white hover:text-red-500 transition-all shadow-md">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="card-content p-6 flex-1 flex flex-col">
+<div class="card-info flex-1">
+<div class="flex items-center gap-3 text-xs font-bold text-gray-400 mb-3">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> กาญจนบุรี</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 2 วัน 1 คืน</span>
+</div>
+<h3 class="text-lg font-bold text-charcoal mb-2 line-clamp-2">เขาช้างเผือก - สันคมมีด ความท้าทายกลางขุนเขา อุทยานทองผาภูมิ</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="flex text-amber-400">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+</div>
+<span class="text-xs font-bold text-gray-500">5.0 (850 คนจอง)</span>
+</div>
+</div>
+<div class="card-action mt-auto">
+<div class="mb-3">
+<span class="text-sm text-gray-400 line-through mr-2">฿5,600</span>
+<span class="text-2xl font-black text-charcoal">฿4,480</span>
+<span class="text-xs text-gray-400">/ท่าน</span>
+</div>
+<p class="text-xs font-bold text-red-500 mb-4 flex items-center gap-1">
+<span class="text-sm">🟠</span> เหลือ 2 ที่นั่งสุดท้าย
+                            </p>
+<button class="cta-button w-full py-3 bg-primary hover:bg-forest text-white font-bold rounded-xl transition-all tracking-wide shadow-md">ดูรายละเอียด</button>
+</div>
+</div>
+</div>
+<div class="tour-card bg-white rounded-2xl overflow-hidden border border-light-border group hover:border-primary/30 hover:shadow-xl transition-all flex flex-col shadow-sm">
+<div class="card-img-wrapper relative aspect-4-3 overflow-hidden">
+<img alt="โมโกจู" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-Ix9ow6SJPZNXi5WjWQIjS0C8RwCtPgqwj6k_eOCMDGn81yc2GR_MLUWl2VzDaHr_yJ0Mq55ux4jq-3DOJ1lpr51hG-M8cLNMGJ8gxeU0v0UACoeLQ2mZVXfLsp1al_N8m5_klSZ5b0pUonBjHpzbIIwCM61Rvo4Bb32FGU23fIZv-BCXOgw7JBZCY1nQKL26uvx81ln4si4ZkZd-GqEypwAjkVsJYcs66Sd-8PyVum9T4w2hklliy6fNCDfpz1QoAXoi8hFJC7G2"/>
+<div class="absolute top-4 left-4 flex flex-col gap-2">
+<span class="bg-primary text-white text-[10px] font-bold px-3 py-1 rounded shadow-md uppercase tracking-wider">แรร์ไอเทม</span>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full text-gray-600 flex items-center justify-center hover:bg-white hover:text-red-500 transition-all shadow-md">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="card-content p-6 flex-1 flex flex-col">
+<div class="card-info flex-1">
+<div class="flex items-center gap-3 text-xs font-bold text-gray-400 mb-3">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> กำแพงเพชร</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 5 วัน 4 คืน</span>
+</div>
+<h3 class="text-lg font-bold text-charcoal mb-2 line-clamp-2">พิชิตยอดโมโกจู - อุทยานแห่งชาติแม่วงก์ สัมผัสความดิบแห่งพงไพร</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="flex text-amber-400">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+</div>
+<span class="text-xs font-bold text-gray-500">4.9 (42 คนจอง)</span>
+</div>
+</div>
+<div class="card-action mt-auto">
+<div class="mb-6">
+<span class="text-2xl font-black text-charcoal">฿5,800</span>
+<span class="text-xs text-gray-400">/ท่าน</span>
+</div>
+<button class="cta-button w-full py-3 bg-primary hover:bg-forest text-white font-bold rounded-xl transition-all tracking-wide shadow-md">ดูรายละเอียด</button>
+</div>
+</div>
+</div>
+<div class="tour-card bg-white rounded-2xl overflow-hidden border border-light-border group hover:border-primary/30 hover:shadow-xl transition-all flex flex-col shadow-sm">
+<div class="card-img-wrapper relative aspect-4-3 overflow-hidden">
+<img alt="สันหนอกวัว" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO_5ALgftuvE370h4RQYnuqrcWzlrq-xQbcbmSN0TH-EX8iuteyn0z86MOyZSzv_p5HceX1ubf3XK5XdGb21t38fGqlXU_hKjWuVA6GllpJ8CUlaayMGbSgQt4wtZ5GB5NEZFvFUgovlK6HQurYKpaGiVRKhLL4Rj-GIKyXefyg7smTCO1m9Tf1R3bjeBhMW8RgaF571rYDdpL1DVWr1x85DwGpINVwRytUbMQfkcBIB_Eyz7veKX70ogKsRBbgL2Eejw3oYBgrUkc"/>
+<div class="absolute top-4 left-4 flex flex-col gap-2">
+<span class="bg-primary text-white text-[10px] font-bold px-3 py-1 rounded shadow-md uppercase tracking-wider">มาใหม่</span>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full text-gray-600 flex items-center justify-center hover:bg-white hover:text-red-500 transition-all shadow-md">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="card-content p-6 flex-1 flex flex-col">
+<div class="card-info flex-1">
+<div class="flex items-center gap-3 text-xs font-bold text-gray-400 mb-3">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> กาญจนบุรี</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 2 วัน 1 คืน</span>
+</div>
+<h3 class="text-lg font-bold text-charcoal mb-2 line-clamp-2">สันหนอกวัว - จุดชมวิวที่สวยที่สุดในกาญจนบุรี อุทยานแห่งชาติเขาแหลม</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="flex text-amber-400">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+<span class="text-xs font-bold text-gray-500">4.8 (310 คนจอง)</span>
+</div>
+</div>
+<div class="card-action mt-auto">
+<div class="mb-6">
+<span class="text-2xl font-black text-charcoal">฿3,200</span>
+<span class="text-xs text-gray-400">/ท่าน</span>
+</div>
+<button class="cta-button w-full py-3 bg-primary hover:bg-forest text-white font-bold rounded-xl transition-all tracking-wide shadow-md">ดูรายละเอียด</button>
+</div>
+</div>
+</div>
+<div class="tour-card bg-white rounded-2xl overflow-hidden border border-light-border group hover:border-primary/30 hover:shadow-xl transition-all flex flex-col shadow-sm">
+<div class="card-img-wrapper relative aspect-4-3 overflow-hidden">
+<img alt="ดอยม่อนจอง" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWBoTAoTLKwFPDVmDLjbIfAyw0TQKGka6GmDL65T16nUb5nxqCGqH0m-cCnB-V0gj37zcd-6rs98vDlLWv3i7kirXG6Oc7ftgXhJ86Nc-jYXCP4XRU8NvFBJ3wgZMbat2G5YilsPcfnKu5v0Q-qwRvzVoPiyxGkYSpAjO0K5K9LCgfJKvuMSXtj8sgbFpcFfQexi67yCqc-aQ6j2IImIfDt7_-LrV4t4iWuA_YvqMhvt-ibYxCEF4F1qlFaxQi3lLm1YzQqnIh3LHg"/>
+<div class="absolute top-4 left-4 flex flex-col gap-2">
+<span class="bg-orange-500 text-white text-[10px] font-bold px-3 py-1 rounded shadow-md uppercase tracking-wider">-10% OFF</span>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full text-gray-600 flex items-center justify-center hover:bg-white hover:text-red-500 transition-all shadow-md">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="card-content p-6 flex-1 flex flex-col">
+<div class="card-info flex-1">
+<div class="flex items-center gap-3 text-xs font-bold text-gray-400 mb-3">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> เชียงใหม่</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 2 วัน 1 คืน</span>
+</div>
+<h3 class="text-lg font-bold text-charcoal mb-2 line-clamp-2">ดอยม่อนจอง - ชมกุหลาบพันปีสีแดงบนทุ่งหญ้าสีทองยามเย็น</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="flex text-amber-400">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm">star_half</span>
+</div>
+<span class="text-xs font-bold text-gray-500">4.6 (540 คนจอง)</span>
+</div>
+</div>
+<div class="card-action mt-auto">
+<div class="mb-3">
+<span class="text-sm text-gray-400 line-through mr-2">฿3,800</span>
+<span class="text-2xl font-black text-charcoal">฿3,420</span>
+<span class="text-xs text-gray-400">/ท่าน</span>
+</div>
+<button class="cta-button w-full py-3 bg-primary hover:bg-forest text-white font-bold rounded-xl transition-all tracking-wide shadow-md">ดูรายละเอียด</button>
+</div>
+</div>
+</div>
+<div class="tour-card bg-white rounded-2xl overflow-hidden border border-light-border group hover:border-primary/30 hover:shadow-xl transition-all flex flex-col shadow-sm">
+<div class="card-img-wrapper relative aspect-4-3 overflow-hidden">
+<img alt="ดอยทูเล" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqJJQoGurfBIqTUCBjuT66wY21aiftFiPd4jEJaiypVrx1_t0r9lAA6YO0M4bLubb-l1ohps_ko5RwfnbDnUywN3c7QH5GqnuGeEGBn37GFoctT9A8fJTQ3-oIgG3iF__BIrI5Bzh8sULdBVsQ5qj-NV4DB9xb9xo1pmssKIu6bSFAxYzZFL0wgNqk6TOOPE9QgylYkRS_Z4qSzbvBzXWTH4K3j8E67ZSx0pBZYYTPk8gtbjDA-2kbAtFYXm21M09El3h_NMfWqgpp"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full text-gray-600 flex items-center justify-center hover:bg-white hover:text-red-500 transition-all shadow-md">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="card-content p-6 flex-1 flex flex-col">
+<div class="card-info flex-1">
+<div class="flex items-center gap-3 text-xs font-bold text-gray-400 mb-3">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> ตาก</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 3 วัน 2 คืน</span>
+</div>
+<h3 class="text-lg font-bold text-charcoal mb-2 line-clamp-2">ดอยทูเล - พิชิตยอดเขาแห่งความศรัทธา ชมทะเลหมอก 360 องศา</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="flex text-amber-400">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+<span class="text-xs font-bold text-gray-500">4.9 (180 คนจอง)</span>
+</div>
+</div>
+<div class="card-action mt-auto">
+<div class="mb-6">
+<span class="text-2xl font-black text-charcoal">฿4,900</span>
+<span class="text-xs text-gray-400">/ท่าน</span>
+</div>
+<button class="cta-button w-full py-3 bg-primary hover:bg-forest text-white font-bold rounded-xl transition-all tracking-wide shadow-md">ดูรายละเอียด</button>
+</div>
+</div>
+</div>
+<div class="tour-card bg-white rounded-2xl overflow-hidden border border-light-border group hover:border-primary/30 hover:shadow-xl transition-all flex flex-col shadow-sm">
+<div class="card-img-wrapper relative aspect-4-3 overflow-hidden">
+<img alt="เขาหลวงสุโขทัย" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV63AQvjTmSpkdlAQtH3OC2dyDPbR3D2X2gQzS-O-03RSpJVd8aLgZc0I_GkfMMN6xGTLjqPm2GU9DvlyM8PWVYJ_vWeG-4iUXl0n8QpWYauXycpNynOb8a72NT4t5TRwrFCuQBiwcyo0cdnknVcnjdcGeeKf-9vqD20AniLFfiO5cEGM5wOuPcAqe5ZL208Mm_fm9c0ONHPQ7Am2318jFS1gl3yYs0JLqRWfXAefWIZfm8OJAwy3ZdsZTMasKtyc6crkWzm4zzFF6"/>
+<div class="absolute top-4 left-4 flex flex-col gap-2">
+<span class="bg-primary text-white text-[10px] font-bold px-3 py-1 rounded shadow-md uppercase tracking-wider">คลาสสิก</span>
+</div>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full text-gray-600 flex items-center justify-center hover:bg-white hover:text-red-500 transition-all shadow-md">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="card-content p-6 flex-1 flex flex-col">
+<div class="card-info flex-1">
+<div class="flex items-center gap-3 text-xs font-bold text-gray-400 mb-3">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> สุโขทัย</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 2 วัน 1 คืน</span>
+</div>
+<h3 class="text-lg font-bold text-charcoal mb-2 line-clamp-2">อุทยานแห่งชาติรามคำแหง - เดินขึ้นเขาหลวงสุโขทัย พิชิต 4 ยอดเขา</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="flex text-amber-400">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm">star_half</span>
+</div>
+<span class="text-xs font-bold text-gray-500">4.7 (1.2k คนจอง)</span>
+</div>
+</div>
+<div class="card-action mt-auto">
+<div class="mb-3">
+<span class="text-2xl font-black text-charcoal">฿1,800</span>
+<span class="text-xs text-gray-400">/ท่าน</span>
+</div>
+<p class="text-xs font-bold text-red-500 mb-4 flex items-center gap-1">
+<span class="text-sm">🟠</span> ใกล้เต็มแล้ว
+                            </p>
+<button class="cta-button w-full py-3 bg-primary hover:bg-forest text-white font-bold rounded-xl transition-all tracking-wide shadow-md">ดูรายละเอียด</button>
+</div>
+</div>
+</div>
+<div class="tour-card bg-white rounded-2xl overflow-hidden border border-light-border group hover:border-primary/30 hover:shadow-xl transition-all flex flex-col shadow-sm">
+<div class="card-img-wrapper relative aspect-4-3 overflow-hidden">
+<img alt="คลองมะเดื่อ" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-Ix9ow6SJPZNXi5WjWQIjS0C8RwCtPgqwj6k_eOCMDGn81yc2GR_MLUWl2VzDaHr_yJ0Mq55ux4jq-3DOJ1lpr51hG-M8cLNMGJ8gxeU0v0UACoeLQ2mZVXfLsp1al_N8m5_klSZ5b0pUonBjHpzbIIwCM61Rvo4Bb32FGU23fIZv-BCXOgw7JBZCY1nQKL26uvx81ln4si4ZkZd-GqEypwAjkVsJYcs66Sd-8PyVum9T4w2hklliy6fNCDfpz1QoAXoi8hFJC7G2"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full text-gray-600 flex items-center justify-center hover:bg-white hover:text-red-500 transition-all shadow-md">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="card-content p-6 flex-1 flex flex-col">
+<div class="card-info flex-1">
+<div class="flex items-center gap-3 text-xs font-bold text-gray-400 mb-3">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> นครนายก</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 1 วัน (ไป-กลับ)</span>
+</div>
+<h3 class="text-lg font-bold text-charcoal mb-2 line-clamp-2">คลองมะเดื่อ - One Day Trip เดินป่าศึกษาธรรมชาติ ลุยน้ำตกกลางไพร</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="flex text-amber-400">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+<span class="text-xs font-bold text-gray-500">4.5 (85 คนจอง)</span>
+</div>
+</div>
+<div class="card-action mt-auto">
+<div class="mb-6">
+<span class="text-2xl font-black text-charcoal">฿990</span>
+<span class="text-xs text-gray-400">/ท่าน</span>
+</div>
+<button class="cta-button w-full py-3 bg-primary hover:bg-forest text-white font-bold rounded-xl transition-all tracking-wide shadow-md">ดูรายละเอียด</button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-16 flex flex-col sm:flex-row justify-between items-center gap-6 pb-10">
+<button class="w-full sm:w-auto px-8 py-3 rounded-xl border border-light-border text-gray-500 font-bold bg-white hover:bg-gray-50 transition-all flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-lg">chevron_left</span> ก่อนหน้า
+                </button>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-lg bg-primary text-white font-bold">1</button>
+<button class="w-10 h-10 rounded-lg hover:bg-gray-100 text-gray-500 font-bold transition-colors">2</button>
+<button class="w-10 h-10 rounded-lg hover:bg-gray-100 text-gray-500 font-bold transition-colors">3</button>
+<span class="px-2 text-gray-400">...</span>
+<button class="w-10 h-10 rounded-lg hover:bg-gray-100 text-gray-500 font-bold transition-colors">12</button>
+</div>
+<button class="w-full sm:w-auto px-8 py-3 rounded-xl border border-light-border text-gray-500 font-bold bg-white hover:bg-gray-50 transition-all flex items-center justify-center gap-2 shadow-sm">
+                    ถัดไป <span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-gray-50 text-gray-600 py-16 border-t border-light-border">
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 mb-6 text-charcoal">
+<div class="text-primary size-6">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 4L4 44H44L24 4Z" fill="currentColor"></path>
+</svg>
+</div>
+<span class="text-xl font-bold">TrekThai</span>
+</div>
+<p class="text-sm leading-relaxed mb-6">ตัวจริงเรื่องเดินป่าไทย สัมผัสประสบการณ์เหนือระดับ พร้อมทีมงานดูแลระดับมืออาชีพ</p>
+<div class="flex gap-4">
+<a class="hover:text-primary transition-colors bg-white border border-light-border p-2 rounded-lg shadow-sm" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="hover:text-primary transition-colors bg-white border border-light-border p-2 rounded-lg shadow-sm" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-charcoal mb-6 uppercase tracking-wider text-xs">เส้นทางยอดนิยม</h4>
+<ul class="space-y-3 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">ดอยหลวงเชียงดาว</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">โมโกจู กำแพงเพชร</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">เขาช้างเผือก</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">สันหนอกวัว</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-charcoal mb-6 uppercase tracking-wider text-xs">ข้อมูลเพิ่มเติม</h4>
+<ul class="space-y-3 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">ตารางทัวร์ทั้งหมด</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">วิธีการจองและชำระเงิน</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">นโยบายการยกเลิก</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">คำถามที่พบบ่อย</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-charcoal mb-6 uppercase tracking-wider text-xs">ความน่าเชื่อถือ</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-2 text-xs">
+<span class="material-symbols-outlined text-primary text-sm">verified</span>
+<span>TAT License: 11/12345</span>
+</div>
+<div class="flex items-center gap-2 text-xs">
+<span class="material-symbols-outlined text-primary text-sm">verified</span>
+<span>SHA Plus+ Certified</span>
+</div>
+<img alt="ISO Standard" class="h-10 grayscale opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO_5ALgftuvE370h4RQYnuqrcWzlrq-xQbcbmSN0TH-EX8iuteyn0z86MOyZSzv_p5HceX1ubf3XK5XdGb21t38fGqlXU_hKjWuVA6GllpJ8CUlaayMGbSgQt4wtZ5GB5NEZFvFUgovlK6HQurYKpaGiVRKhLL4Rj-GIKyXefyg7smTCO1m9Tf1R3bjeBhMW8RgaF571rYDdpL1DVWr1x85DwGpINVwRytUbMQfkcBIB_Eyz7veKX70ogKsRBbgL2Eejw3oYBgrUkc"/>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 pt-8 border-t border-light-border flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium">
+<p>© 2024 TrekThai Thailand Trekking Adventure. All Rights Reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-charcoal" href="#">Privacy Policy</a>
+<a class="hover:text-charcoal" href="#">Terms &amp; Conditions</a>
+</div>
+</div>
+</footer>
+
+</body></html>

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep:*)",
+      "Bash(head:*)",
+      "Bash(dart analyze:*)",
+      "Bash(flutter --version)",
+      "Bash(flutter devices:*)",
+      "Bash(flutter emulators:*)",
+      "Bash(flutter run:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}

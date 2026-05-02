@@ -1,0 +1,447 @@
+{
+  "nav": {
+    "popular": "Popular Tours",
+    "limited": "Seats Filling Up",
+    "category": "Trek Categories",
+    "upcoming": "New Trips",
+    "all_tours": "All Tours",
+    "about": "About Us",
+    "login": "Sign In",
+    "my_account": "My Account",
+    "help": "Help Center",
+    "book_now": "Book Now"
+  },
+  "hero": {
+    "badge": "Trending: Doi Luang Chiang Dao — Last booking round!",
+    "headline_line1": "Discover the Beauty of {forest}",
+    "headline_highlight": "Thai Forests",
+    "headline_line2": "Like You've Never Seen Before",
+    "subtext": "Trekking routes across Thailand with expert guides and world-class safety standards",
+    "search": {
+      "destination_label": "DESTINATION",
+      "destination_placeholder": "Chiang Dao, Phu Kradueng, Khao Chang Puak...",
+      "season_label": "TRAVEL SEASON",
+      "seasons": ["Winter (Nov - Jan)", "Rainy Season (Jun - Oct)", "Any Season"],
+      "level_label": "DIFFICULTY",
+      "levels": ["All Levels", "Easy Trek", "Advanced"],
+      "button": "Search Trips"
+    }
+  },
+  "trust": {
+    "stats": [
+      { "value": "25,000+", "label": "Trusted Thai Trekkers" },
+      { "value": "100%",    "label": "Licensed Tour Operator" },
+      { "value": "5,000+", "label": "Nature Study Trails" },
+      { "value": "Free",   "label": "Wilderness Accident Insurance" }
+    ]
+  },
+  "popular": {
+    "title": "Top Trekking Tours in Thailand",
+    "subtitle": "The most scenic and most-booked trekking routes across Thailand",
+    "view_all": "View All Routes",
+    "book_trip": "Book Trip",
+    "per_person": "/ person",
+    "tours": [
+      { "name": "Doi Luang Chiang Dao",        "badge": "1.2k bookings",      "description": "Experience alpine flora and breathtaking sea of clouds at Thailand's 3rd highest peak" },
+      { "name": "Phu Kradueng National Park",   "badge": "A Timeless Classic", "description": "Conquer the climb, feel the cool air, and see red maple leaves on the roof of Loei province" },
+      { "name": "Khao Chang Puak - Kanchanaburi","badge": "Challenging Route", "description": "Brave the razor-back ridge for a 360-degree mountain view found nowhere else in Thailand" }
+    ]
+  },
+  "urgency": {
+    "title": "Hurry! Seats Almost Full",
+    "subtitle": "Rare trails, open once a year — miss it and you'll wait another full year!",
+    "seats_left": "Only {n} seats left!",
+    "travel_date": "Travel date:",
+    "book_now": "Book Now",
+    "tours": [
+      { "name": "Mo Ko Chu - Mae Wong", "description": "Conquer the most remote and hardest-to-reach peak in Thailand", "date": "Nov 10-14" },
+      { "name": "Doi Soi Malai - Tak",  "description": "The 'Roof of Tak', sweeping views of the Ping River on both sides",  "date": "Nov 20-22" }
+    ]
+  },
+  "early_bird": {
+    "tag": "Seasonal Promotion",
+    "title_line1": "Early Bird Trekking",
+    "title_line2": "Book Now & Save 20%",
+    "description": "Book your winter trekking trip 45 days in advance and get a special discount plus a free limited-edition TrekThai t-shirt!",
+    "cta": "Claim the Deal",
+    "countdown_prefix": "Ends in"
+  },
+  "categories": {
+    "title": "Find Your Trekking Style",
+    "subtitle": "From leisurely day hikes to multi-day off-trail wilderness expeditions",
+    "items": [
+      { "title": "One Day Trek",       "subtitle": "Day trip, convenient from Bangkok" },
+      { "title": "Summit Camping",     "subtitle": "Cold nights, campfire, stargazing" },
+      { "title": "Waterfall Trails",   "subtitle": "Follow streams and waterfalls through the forest" },
+      { "title": "Peak Conquest",      "subtitle": "Multi-day treks, 3-5 days" }
+    ]
+  },
+  "why_us": {
+    "title": "Why Trek with",
+    "title_highlight": "TrekThai Thailand?",
+    "rating_label": "Satisfaction from trekkers across Thailand",
+    "features": [
+      { "title": "Thai Forest Specialists",    "description": "We work alongside wildlife sanctuary staff and local communities to deliver deep, authentic experiences in Thailand's forests" },
+      { "title": "WFR Safety Standards",       "description": "Every guide is trained as a Wilderness First Responder — ready to handle any emergency in the field" },
+      { "title": "Eco-Travel (Leave No Trace)", "description": "We strictly follow Leave No Trace principles, preserving Thailand's ecosystems for generations to come" }
+    ]
+  },
+  "reviews": {
+    "title": "Stories from Fellow Trekkers",
+    "subtitle": "Real stories and photos from TrekThai trip participants",
+    "trip_label": "Trip:",
+    "more_photos": "+{n} photos",
+    "items": [
+      { "name": "Winai T.",    "trip": "Doi Luang Chiang Dao", "body": "The guide's knowledge of flora on Chiang Dao was exceptional. The camp food was beyond delicious. Really impressed by the waste management on this trip." },
+      { "name": "Areerat S.", "trip": "Doi Soi Malai",        "body": "I went solo but never felt alone. The fellow trekkers were wonderful and the guide treated us like family. Doi Soi Malai was even more beautiful than I imagined." },
+      { "name": "Sompong K.", "trip": "Phu Kradueng",         "body": "Perfect for beginners! They thoroughly prep you before departure — detailed advice on footwear and clothing. Truly impressed." }
+    ]
+  },
+  "upcoming": {
+    "tag": "Coming Soon (Next Season)",
+    "title": "New Trips in Preparation — Sign Up to Be Notified When Booking Opens",
+    "open_date_label": "Expected booking open:",
+    "subscribe_placeholder": "Your email for trip updates",
+    "subscribe_button": "Follow Trips",
+    "subscribe_success": "Registered! We'll notify you at {email}",
+    "trips": [
+      { "name": "Thi Lo Su Waterfall (Heart of Umphang)", "openDate": "June 2025",    "tag": "Rainy Season" },
+      { "name": "San Nok Wua Ridge - Kanchanaburi",       "openDate": "October 2024", "tag": "High Season" }
+    ]
+  },
+  "cta": {
+    "title": "Ready to Discover the Wonder of Thailand's Forests?",
+    "description": "Book today for quality trekking routes and dedicated care. The TrekThai team is ready to take everyone on the adventure of a lifetime.",
+    "book_now": "Book a Trip Now",
+    "line": "Contact via LINE",
+    "newsletter_label": "Subscribe to receive secret trekking deals before anyone else",
+    "newsletter_placeholder": "Enter your email",
+    "newsletter_cta": "Subscribe",
+    "newsletter_success": "Subscribed! We'll send secret deals to {email}"
+  },
+  "footer": {
+    "brand_desc": "Thailand's trekking tour specialists, committed to creating unforgettable experiences while preserving nature.",
+    "popular_routes_title": "Popular Routes",
+    "popular_routes": ["Chiang Rai - Chiang Mai", "Kanchanaburi - Sangkhlaburi", "Tak - Mae Sot", "Khao Yai National Park"],
+    "help_title": "Help Center",
+    "help_links": ["Trekking Preparation Guide", "Essential Gear Checklist", "Refund Policy", "Travel Insurance"],
+    "trust_title": "Trust & Credentials",
+    "copyright": "© 2024 TrekThai Thailand Trekking Adventure. All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions"
+  },
+  "seo": {
+    "home_title": "TrekThai - Discover Thailand's Forests Like Never Before",
+    "home_description": "Trekking routes across Thailand with expert guides and world-class safety standards"
+  },
+  "help": {
+    "header_title": "Help Center",
+    "header_desc": "Information and frequently asked questions for travelers",
+    "breadcrumb": "Home",
+    "contact_title": "Can't find your answer?",
+    "contact_hours": "Mon–Fri 08:00–20:00",
+    "menu": {
+      "trekking_preparation": "Trekking Preparation",
+      "equipment_checklist": "Essential Gear Checklist",
+      "refund_policy": "Refund Policy",
+      "travel_insurance": "Travel Insurance"
+    },
+    "trekking": {
+      "title": "Trekking Preparation",
+      "desc": "Your guide to getting ready before heading out with Marda Tour",
+      "seo_title": "Trekking Preparation — Marda Tour Help Center",
+      "sections": [
+        {
+          "title": "1. Physical Preparation",
+          "intro": "Trekking requires a fit body. Start training at least 2–4 weeks before your trip.",
+          "items": [
+            "Walking/Running: Walk 30–60 min daily or jog 3 days a week",
+            "Squats + Lunges: Strengthen leg, hip, and knee muscles",
+            "Stair Climbing: Go up and down 5–10 flights of stairs to simulate trail conditions",
+            "Rest if injured: Don't push through pain — treat injuries before the trip"
+          ],
+          "warning": "Please inform your guide if you have any medical conditions such as heart disease, high blood pressure, knee problems, or fear of heights"
+        },
+        {
+          "title": "2. Health & Medications",
+          "items": [
+            "Get a basic health check if you're unsure about your physical condition",
+            "Bring enough medication for the full trip duration plus 2 days' reserve",
+            "Inform your guide about any medications, especially those affecting balance or driving",
+            "Antihistamines, anti-diarrhea pills, muscle pain relief",
+            "Insect repellent — essential for tropical forests"
+          ]
+        },
+        {
+          "title": "3. Get Enough Rest",
+          "intro": "For 2–3 days before departure, sleep 7–8 hours per night. Avoid:",
+          "avoid": [
+            "Drinking alcohol the night before departure",
+            "Intense exercise the night before your trip",
+            "Staying up past midnight"
+          ]
+        },
+        {
+          "title": "4. Food & Hydration",
+          "items": [
+            "Drink at least 2–3 liters of water per day while trekking",
+            "Eat a full breakfast before you set out — never trek on an empty stomach",
+            "Bring energy snacks: chocolate, nuts, dried fruit to eat on the trail",
+            "Avoid heavy or greasy food before trekking — it may upset your stomach"
+          ]
+        }
+      ]
+    },
+    "equipment": {
+      "title": "Essential Gear Checklist",
+      "desc": "Everything you should prepare before heading out on a trek",
+      "seo_title": "Trekking Gear Checklist — Marda Tour Help Center",
+      "required_label": "Essential",
+      "items_count": "{n} items",
+      "tips_title": "Packing Tips",
+      "tips": [
+        "Place heavy items in the center close to your back, above waist level",
+        "Keep frequently used items at the top or in outer pockets",
+        "Always use a rain cover or dry bags inside your pack",
+        "Pack weight should not exceed 20–25% of your body weight"
+      ],
+      "groups": [
+        {
+          "title": "Clothing & Footwear",
+          "items": [
+            { "name": "Hiking Boots",              "note": "Break them in at least 2 weeks before" },
+            { "name": "Thick Socks 2–3 pairs",     "note": "Wool or CoolMax" },
+            { "name": "Long-sleeve sun/insect shirt","note": "Breathable fabric" },
+            { "name": "Trekking Pants",             "note": "Stretch, quick-dry" },
+            { "name": "Fleece/Jacket",              "note": "For cool mornings and evenings" },
+            { "name": "Wide-brim Sun Hat",          "note": "" },
+            { "name": "Buff/Neck Gaiter",           "note": "" },
+            { "name": "Gloves (cold weather)",      "note": "For high-altitude peaks" }
+          ]
+        },
+        {
+          "title": "Bags & Carry Gear",
+          "items": [
+            { "name": "Backpack 30–50L",        "note": "For overnight trips" },
+            { "name": "Small Day Pack",         "note": "For single-day trips" },
+            { "name": "Dry Bags / Zip Locks",   "note": "Protect valuables" },
+            { "name": "Trekking Poles",         "note": "Reduce impact on knees" },
+            { "name": "Headlamp",               "note": "With spare batteries" },
+            { "name": "Utility Rope",           "note": "" }
+          ]
+        },
+        {
+          "title": "Safety & Communication",
+          "items": [
+            { "name": "Whistle",                      "note": "Emergency signal device" },
+            { "name": "Emergency Blanket",            "note": "" },
+            { "name": "First Aid Kit",                "note": "Bandages, antiseptic, gauze" },
+            { "name": "Map / GPS",                    "note": "Guide has one, but bring backup" },
+            { "name": "Power Bank",                   "note": "Capacity ≥ 10,000 mAh" },
+            { "name": "Phone + Offline Maps Downloaded","note": "" }
+          ]
+        },
+        {
+          "title": "Water & Food",
+          "items": [
+            { "name": "Water Bottle 1–2L",       "note": "Or Hydration Bladder" },
+            { "name": "Water Filter / Tablets",  "note": "For longer treks" },
+            { "name": "Energy Snacks",           "note": "Protein bars, nuts, chocolate" },
+            { "name": "Electrolyte Drink",       "note": "For high-exertion days" }
+          ]
+        },
+        {
+          "title": "Personal Items",
+          "items": [
+            { "name": "Sunscreen SPF50+",         "note": "Water-resistant is better" },
+            { "name": "Insect Repellent",         "note": "" },
+            { "name": "Antibacterial Wet Wipes",  "note": "" },
+            { "name": "Travel-size Soap/Shampoo", "note": "Unscented preferred in forest" },
+            { "name": "ID Card / Passport",       "note": "Keep one photocopy as backup" },
+            { "name": "Cash",                     "note": "ATMs may not be available in remote areas" }
+          ]
+        }
+      ]
+    },
+    "refund": {
+      "title": "Refund Policy",
+      "desc": "Cancellation and refund terms for Marda Tour bookings",
+      "seo_title": "Refund Policy — Marda Tour Help Center",
+      "table_title": "Cancellation Fee Schedule",
+      "refund_back_label": "refunded",
+      "rows": [
+        { "label": "Cancel 15+ days before",  "sub": "from departure date", "pct": 100 },
+        { "label": "Cancel 8–14 days before", "sub": "from departure date", "pct": 70  },
+        { "label": "Cancel 3–7 days before",  "sub": "from departure date", "pct": 50  },
+        { "label": "Cancel 1–2 days before",  "sub": "from departure date", "pct": 20  },
+        { "label": "Day of departure / No Show","sub": "",                   "pct": 0  }
+      ],
+      "how_title": "How to Cancel",
+      "steps": [
+        { "title": "Notify us through official channels", "body": "Call 081-234-5678 or LINE {'@'}mardatour with your booking code (BK-XXXXXXXX)" },
+        { "title": "Receive cancellation confirmation",   "body": "Our team will email a cancellation confirmation with the refund amount within 24 hours" },
+        { "title": "Receive your refund",                  "body": "Funds transferred back to your registered account within 7–14 business days" }
+      ],
+      "special_title": "Special Cases & Exceptions",
+      "specials": [
+        { "ok": true,  "text": "Force Majeure (natural disaster, flood, wildfire causing tour cancellation) — full refund" },
+        { "ok": true,  "text": "Serious illness with medical certificate — free rescheduling within 6 months" },
+        { "ok": true,  "text": "Tour cancelled due to insufficient participants — full refund or free rescheduling" },
+        { "ok": false, "text": "No Show — no refund issued" }
+      ],
+      "contact_cta": "Still have questions?",
+      "contact_sub": "Our team is available during business hours",
+      "contact_btn": "Call Us"
+    },
+    "insurance": {
+      "title": "Travel Insurance",
+      "desc": "Coverage details included in every Marda Tour package",
+      "seo_title": "Travel Insurance — Marda Tour Help Center",
+      "coverage_title": "Coverage Included in Every Trip",
+      "coverages": [
+        { "title": "Emergency Medical Expenses", "detail": "Accidents and emergency illness during the trip",         "amount": "Up to 500,000 THB" },
+        { "title": "Emergency Evacuation",       "detail": "Medical repatriation transport costs",                   "amount": "Up to 1,000,000 THB" },
+        { "title": "Personal Accident",          "detail": "Death or permanent disability from accident",            "amount": "Up to 1,000,000 THB" },
+        { "title": "Baggage & Belongings",       "detail": "Lost, damaged, or delayed over 6 hours",                 "amount": "Up to 30,000 THB" }
+      ],
+      "exclusion_title": "Coverage Exclusions",
+      "exclusions": [
+        "Pre-existing medical conditions unless declared in advance",
+        "Accidents caused by alcohol or drug use",
+        "High-risk activities outside the program itinerary (e.g. solo cliff climbing)",
+        "Loss of cash, gold, jewelry, or expensive watches",
+        "Indirect losses such as pre-booked external travel expenses"
+      ],
+      "claim_title": "How to File a Claim",
+      "claim_steps": [
+        { "title": "Report the incident immediately", "body": "Call your guide and the Marda Tour team as soon as the incident occurs" },
+        { "title": "Gather all evidence",              "body": "Hospital receipts, medical certificates, police reports (for theft), photographs" },
+        { "title": "Submit your claim documents",      "body": "Send to claim{'@'}mardatour.com or LINE {'@'}mardatour within 30 days of the incident" },
+        { "title": "Receive your payout",              "body": "The insurer will review and transfer compensation within 15–30 business days" }
+      ],
+      "upgrade_title": "Want higher coverage limits?",
+      "upgrade_body": "Contact our team at least 7 days before departure to purchase additional coverage — up to 3,000,000 THB for medical and property loss protection.",
+      "upgrade_cta": "Enquire Now"
+    }
+  },
+  "tour_detail": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_tours": "All Tours",
+    "badge_popular": "🔥 Popular",
+    "badge_seats_left": "🟠 Only {n} seats left",
+    "reviews_suffix": "reviews",
+    "view_photos": "View all photos ({n})",
+    "day_label": "d",
+    "night_label": "n",
+    "age_label": "yrs+",
+    "bookings_count": "Booked {n} times",
+    "trust_easy_book": "Book in 3 easy steps",
+    "trust_secure": "Secure payment",
+    "trust_cancel": "Free cancellation within 7 days",
+    "tab_packages": "Packages & Prices",
+    "tab_info": "Tour Info",
+    "tab_reviews": "Reviews ({n})",
+    "select_date_label": "Select Travel Date",
+    "date_full": "Full",
+    "date_almost_full": "Almost Full",
+    "date_available": "Available",
+    "package_compare_title": "Compare Packages",
+    "package_recommended": "Recommended",
+    "price_per_person_label": "per person",
+    "tentative_title": "Interested in a New Round?",
+    "tentative_desc": "This trip isn't open in {month} yet, but you can register your interest now",
+    "tentative_interested": "Interest so far: {n} people",
+    "tentative_need": "Need {n} more to open a round",
+    "tentative_email_placeholder": "Enter your email",
+    "tentative_notify_btn": "Notify Me for Next Round",
+    "sidebar_price_label": "Price per person",
+    "sidebar_package_label": "Select Package",
+    "sidebar_adults_label": "Adults",
+    "sidebar_children_label": "Children (12-15 yrs)",
+    "sidebar_book_btn": "Book Now",
+    "sidebar_chat_btn": "Ask for Details",
+    "app_promo_title": "Get 5% Extra Discount",
+    "app_promo_desc": "First-time app booking gets instant discount plus points redeemable for trekking gear",
+    "app_promo_btn": "Download App",
+    "faq_title": "Frequently Asked Questions",
+    "cancel_policy_title": "Cancellation Policy",
+    "related_title": "Similar Tours You Might Like",
+    "related_from": "From ฿{price}",
+    "seo_title": "{name} | TrekThai",
+    "seo_description": "{name} trekking tour — book online easily, safely, with expert guides"
+  },
+  "booking": {
+    "step1_title": "Confirm Booking",
+    "step2_title": "Traveler Information",
+    "step3_title": "Booking Summary",
+    "progress_step1": "You're on your way!",
+    "progress_step2": "Looking great!",
+    "progress_step3": "Almost there!",
+    "social_proof_popular": "93% of customers choose Premium",
+    "seat_reserved": "Seats are temporarily reserved for you",
+    "autosave": "Auto-saved ✓",
+    "soft_login_title": "Sign in for a better experience",
+    "soft_login_benefit1": "Autofill name from Google",
+    "soft_login_benefit2": "Save traveler info for future trips",
+    "soft_login_benefit3": "Get instant booking status notifications",
+    "soft_login_skip": "Skip for now",
+    "auth_gate_title": "Final step — verify your identity to claim your seat",
+    "auth_gate_google": "Continue with Google — Free",
+    "auth_gate_reassure": "Secure · Won't post on your Facebook",
+    "policy_title": "Flexible Policy — You can...",
+    "policy_free_cancel": "Cancel free 100% if cancelled {days}+ days before departure",
+    "policy_credit": "Get trip credit if cancelled 7–14 days before departure",
+    "confirm_checkbox": "I confirm all information is correct and accept the booking and cancellation policy",
+    "confirm_btn": "Confirm & Proceed to Payment"
+  },
+  "payment": {
+    "title": "Payment",
+    "booking_success": "Booking created! Just confirm your payment to secure your seat",
+    "time_warning": "Please pay within {time}",
+    "amount_full_label": "Pay in Full",
+    "amount_full_desc": "100% seat confirmed. No need to track remaining balance.",
+    "amount_deposit_label": "{percent}% Deposit",
+    "amount_deposit_remaining": "Remaining balance due 7 days before departure",
+    "method_qr": "PromptPay QR (scan & pay instantly)",
+    "method_bank": "Bank Transfer",
+    "qr_expires": "QR expires in",
+    "qr_save": "Save QR",
+    "copy_amount": "Copy Amount",
+    "slip_title": "Transferred? Upload your slip to confirm",
+    "slip_drag": "Drag & drop or click to select",
+    "slip_hint": "JPG · PNG · PDF · Max 5MB",
+    "submit_btn": "Confirm Payment",
+    "confirm_title": "Slip received!",
+    "confirm_subtitle": "We will verify and confirm within 30 minutes"
+  },
+  "tours_page": {
+    "title": "Found {n} tours in Thailand",
+    "subtitle": "Explore the finest trekking routes, curated just for you",
+    "search_placeholder": "Search by trip name, destination, or province...",
+    "cat_all": "All",
+    "filter_title": "Filters",
+    "clear_all": "Clear all",
+    "location_label": "Location",
+    "price_label": "Price Range (THB)",
+    "duration_label": "Duration",
+    "duration_1_2": "1-2 Days",
+    "duration_3_5": "3-5 Days",
+    "duration_5p": "5+ Days",
+    "active_filters_label": "Active filters:",
+    "result_count": "Found {n} tours",
+    "sort_label": "Sort by:",
+    "sort_popular": "Recommended",
+    "sort_price_asc": "Price: Low to High",
+    "sort_price_desc": "Price: High to Low",
+    "sort_rating": "Top Rated",
+    "sort_newest": "Newest",
+    "per_person": "/person",
+    "seats_left": "Only {n} seats left",
+    "booking_count_label": "bookings",
+    "view_detail": "View Details",
+    "prev": "Previous",
+    "next": "Next",
+    "seo_title": "Trekking Tours in Thailand | TrekThai",
+    "seo_description": "Find quality trekking tours at great prices, with over 50 tours across Thailand with expert guides"
+  }
+}
