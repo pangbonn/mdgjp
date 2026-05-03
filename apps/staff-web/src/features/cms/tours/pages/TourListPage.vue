@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTourStore } from '@/stores/tourStore'
-import type { TourCategory } from '@/stores/tourStore'
+import type { TourCategory, Tour } from '@/stores/tourStore'
 
 const router    = useRouter()
 const tourStore = useTourStore()
@@ -10,6 +10,9 @@ const tourStore = useTourStore()
 const search         = ref('')
 const filterCategory = ref<TourCategory | ''>('')
 const filterStatus   = ref<'' | 'active' | 'inactive'>('')
+
+const tourToDelete  = ref<Tour | null>(null)
+const deleting      = ref(false)
 
 onMounted(() => tourStore.fetchTours())
 
@@ -49,6 +52,21 @@ const filtered = computed(() =>
 
 async function toggleActive(id: string) {
   await tourStore.toggleActive(id)
+}
+
+function confirmDelete(tour: Tour) {
+  tourToDelete.value = tour
+}
+
+async function doDelete() {
+  if (!tourToDelete.value) return
+  deleting.value = true
+  try {
+    await tourStore.deleteTour(tourToDelete.value.id)
+    tourToDelete.value = null
+  } finally {
+    deleting.value = false
+  }
 }
 </script>
 
@@ -201,6 +219,10 @@ async function toggleActive(id: string) {
                   :class="tour.is_active ? 'text-error' : 'text-success'"
                   @click="toggleActive(tour.id)"
                 >{{ tour.is_active ? 'ปิด' : 'เปิด' }}</button>
+                <button
+                  class="btn btn-ghost btn-xs text-error"
+                  @click="confirmDelete(tour)"
+                >ลบ</button>
               </div>
             </td>
           </tr>
@@ -210,4 +232,24 @@ async function toggleActive(id: string) {
     </div>
 
   </div>
+
+  <!-- Confirm Delete Modal -->
+  <dialog class="modal" :class="{ 'modal-open': tourToDelete }">
+    <div class="modal-box max-w-sm">
+      <h3 class="font-bold text-lg text-error">ยืนยันการลบทัวร์</h3>
+      <p class="py-4 text-base-content/70">
+        คุณต้องการลบทัวร์
+        <span class="font-semibold text-base-content">{{ tourToDelete?.title_th }}</span>
+        ออกจากระบบ? การกระทำนี้ไม่สามารถยกเลิกได้
+      </p>
+      <div class="modal-action">
+        <button class="btn btn-ghost" :disabled="deleting" @click="tourToDelete = null">ยกเลิก</button>
+        <button class="btn btn-error" :class="{ loading: deleting }" :disabled="deleting" @click="doDelete">
+          ลบทัวร์
+        </button>
+      </div>
+    </div>
+    <div class="modal-backdrop" @click="tourToDelete = null"></div>
+  </dialog>
+
 </template>

@@ -22,11 +22,12 @@ export interface Tour {
   max_age: number | null
   conditions: Record<string, boolean>
   is_active: boolean
+  deleted_at: string | null
   created_at: string
   updated_at: string
 }
 
-export type TourInsert = Omit<Tour, 'id' | 'created_at' | 'updated_at'>
+export type TourInsert = Omit<Tour, 'id' | 'created_at' | 'updated_at' | 'deleted_at'>
 export type TourUpdate = Partial<TourInsert>
 
 export const useTourStore = defineStore('tours', () => {
@@ -40,7 +41,7 @@ export const useTourStore = defineStore('tours', () => {
   async function fetchTours(showAll = true) {
     loading.value = true
     try {
-      let query = supabase.from('tours').select('*').order('created_at', { ascending: false })
+      let query = supabase.from('tours').select('*').is('deleted_at', null).order('created_at', { ascending: false })
       if (!showAll) query = query.eq('is_active', true)
       const { data, error } = await query
       if (error) throw error
@@ -87,9 +88,19 @@ export const useTourStore = defineStore('tours', () => {
     return updateTour(id, { is_active: !tour.is_active })
   }
 
+  async function deleteTour(id: string) {
+    const { error } = await supabase
+      .from('tours')
+      .update({ deleted_at: new Date().toISOString() })
+      .eq('id', id)
+    if (error) throw error
+    tours.value = tours.value.filter(t => t.id !== id)
+    if (currentTour.value?.id === id) currentTour.value = null
+  }
+
   return {
     tours, currentTour, loading,
     activeTours, totalTours,
-    fetchTours, fetchTour, createTour, updateTour, toggleActive,
+    fetchTours, fetchTour, createTour, updateTour, toggleActive, deleteTour,
   }
 })
