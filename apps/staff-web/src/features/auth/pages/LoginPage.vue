@@ -72,10 +72,10 @@ async function login() {
           <button
             type="submit"
             class="btn btn-primary w-full"
-            :class="{ loading }"
             :disabled="loading"
           >
-            เข้าสู่ระบบ
+            <span v-if="loading" class="loading loading-spinner loading-sm" />
+            <span>{{ loading ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบ' }}</span>
           </button>
         </form>
 

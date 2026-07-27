@@ -17,6 +17,15 @@ import { useForm, useField } from 'vee-validate'
 import * as yup from 'yup'
 import { useStaffStore } from '@/stores/staffStore'
 
+function debounceAsync<T>(fn: (...args: any[]) => Promise<T>, delay: number) {
+  let timer: ReturnType<typeof setTimeout>
+  return (...args: any[]): Promise<T> =>
+    new Promise((resolve) => {
+      clearTimeout(timer)
+      timer = setTimeout(() => resolve(fn(...args)), delay)
+    })
+}
+
 type Mode = 'create' | 'edit'
 
 interface InitialValues {
@@ -65,6 +74,11 @@ const emit = defineEmits<{
 
 const staffStore = useStaffStore()
 
+const checkEmailUnique = debounceAsync(
+  (val: string, excludeId?: string) => staffStore.isEmailUnique(val, excludeId),
+  500,
+)
+
 // ── Validation Schema ─────────────────────────────────────
 const createSchema = yup.object({
   email: yup.string()
@@ -72,7 +86,7 @@ const createSchema = yup.object({
     .email('รูปแบบอีเมลไม่ถูกต้อง')
     .test('unique', 'อีเมลนี้มีในระบบแล้ว', async (val) => {
       if (!val) return true
-      return await staffStore.isEmailUnique(val, props.excludeId)
+      return await checkEmailUnique(val, props.excludeId)
     }),
   password: yup.string()
     .required('กรุณากรอกรหัสผ่าน')

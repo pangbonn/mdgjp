@@ -2,11 +2,55 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/authStore'
+import { useNotifications } from '@/composables/useNotifications'
+import { supabase } from '@/lib/supabase'
 import NotificationBell from '@/components/NotificationBell.vue'
 import GlobalSearch from '@/components/GlobalSearch.vue'
 
 const router    = useRouter()
 const authStore = useAuthStore()
+const notif     = useNotifications()
+
+// ── Session check เมื่อ user กลับมาใช้งาน ───────────────────
+// ครอบคลุม: สลับ tab, minimize/restore, เปิดจากสลีป, คลิกหน้าต่าง
+let sessionCheckTimer: ReturnType<typeof setTimeout> | null = null
+
+async function checkSession() {
+  // timeout 8 วิ — ถ้า Supabase refresh lock ค้าง จะได้ไม่ hang ตลอดไป
+  try {
+    const result = await Promise.race([
+      supabase.auth.getSession(),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('timeout')), 8000),
+      ),
+    ])
+    if (!result.data.session) {
+      await authStore.signOut()
+      router.push({ name: 'login' })
+    }
+  } catch {
+    // timeout หรือ error → force sign out
+    await authStore.signOut()
+    router.push({ name: 'login' })
+  }
+}
+
+function scheduleSessionCheck() {
+  // debounce 500ms — ป้องกัน visibilitychange + focus fire พร้อมกัน
+  if (sessionCheckTimer) clearTimeout(sessionCheckTimer)
+  sessionCheckTimer = setTimeout(checkSession, 500)
+}
+
+function onVisibilityChange() {
+  if (document.visibilityState === 'visible') scheduleSessionCheck()
+}
+
+onMounted(async () => {
+  await notif.fetchCounts()
+  notif.subscribe()
+  document.addEventListener('visibilitychange', onVisibilityChange)
+  window.addEventListener('focus', scheduleSessionCheck)
+})
 
 // ── Mobile drawer ───────────────────────────────────────────
 const drawerOpen = ref(false)
@@ -23,7 +67,13 @@ function onGlobalKey(e: KeyboardEvent) {
 }
 
 onMounted(() => window.addEventListener('keydown', onGlobalKey))
-onUnmounted(() => window.removeEventListener('keydown', onGlobalKey))
+onUnmounted(() => {
+  window.removeEventListener('keydown', onGlobalKey)
+  window.removeEventListener('focus', scheduleSessionCheck)
+  document.removeEventListener('visibilitychange', onVisibilityChange)
+  if (sessionCheckTimer) clearTimeout(sessionCheckTimer)
+  notif.unsubscribe()
+})
 
 // ── User info ───────────────────────────────────────────────
 const displayName = computed(() => authStore.displayName)
@@ -117,7 +167,8 @@ const navGroups: NavGroup[] = [
     label: 'Admin',
     icon:  '⚙️',
     children: [
-      { label: 'Roles',        name: 'admin-roles',          permission: 'admin.manage_roles'     },
+      { label: 'Roles',         name: 'admin-roles',          permission: 'admin.manage_roles'     },
+      { label: 'Permission Matrix', name: 'admin-role-matrix', permission: 'admin.manage_roles'  },
       { label: 'Staff',        name: 'admin-staff',          permission: 'admin.manage_staff'     },
       { label: 'ตารางงาน',    name: 'admin-staff-schedule', permission: 'admin.manage_staff'     },
       { label: 'ลูกค้า',       name: 'admin-customers',      permission: 'admin.manage_customers' },

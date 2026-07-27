@@ -29,13 +29,14 @@ export interface TourPackage {
   early_bird_deadline: string | null
   min_participants: number
   status: PackageStatus
+  deleted_at: string | null
   created_at: string
   updated_at: string
   // joined
   tour?: { title_th: string; location: string }
 }
 
-export type PackageInsert = Omit<TourPackage, 'id' | 'created_at' | 'updated_at' | 'tour'>
+export type PackageInsert = Omit<TourPackage, 'id' | 'created_at' | 'updated_at' | 'deleted_at' | 'tour'>
 export type PackageUpdate = Partial<PackageInsert>
 
 export const usePackageStore = defineStore('packages', () => {
@@ -49,6 +50,7 @@ export const usePackageStore = defineStore('packages', () => {
       let query = supabase
         .from('packages')
         .select('*, tour:tours(title_th, location)')
+        .is('deleted_at', null)
         .order('departure_date', { ascending: true })
       if (tourId) query = query.eq('tour_id', tourId)
       const { data, error } = await query
@@ -96,8 +98,17 @@ export const usePackageStore = defineStore('packages', () => {
     return updatePackage(id, { status: 'closed' })
   }
 
+  async function deletePackage(id: string) {
+    const { error } = await supabase
+      .from('packages')
+      .update({ deleted_at: new Date().toISOString() })
+      .eq('id', id)
+    if (error) throw error
+    packages.value = packages.value.filter(p => p.id !== id)
+  }
+
   return {
     packages, currentPackage, loading,
-    fetchPackages, fetchPackage, createPackage, updatePackage, closePackage,
+    fetchPackages, fetchPackage, createPackage, updatePackage, closePackage, deletePackage,
   }
 })

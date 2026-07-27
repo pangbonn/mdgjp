@@ -314,16 +314,21 @@ export const useStaffStore = defineStore('staff', () => {
 
   /** ตรวจ email ซ้ำ (ใช้ใน Yup async validation) */
   async function isEmailUnique(email: string, excludeId?: string): Promise<boolean> {
-    const { data } = await supabase
-      .from('profiles')
-      .select('id')
-      .ilike('email', email)
-      .eq('is_staff', true)
-      .limit(1)
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('id')
+        .ilike('email', email)
+        .eq('is_staff', true)
+        .limit(1)
 
-    if (!data?.length) return true
-    if (excludeId && data[0]?.id === excludeId) return true
-    return false
+      if (error) return true
+      if (!data?.length) return true
+      if (excludeId && data[0]?.id === excludeId) return true
+      return false
+    } catch {
+      return true
+    }
   }
 
   return {

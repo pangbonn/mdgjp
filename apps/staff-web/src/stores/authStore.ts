@@ -78,10 +78,13 @@ export const useAuthStore = defineStore('auth', () => {
       supabase.auth.onAuthStateChange(async (event, s) => {
         if (event === 'SIGNED_IN' && s) {
           await _onSignIn(s)
+        } else if (event === 'TOKEN_REFRESHED' && s) {
+          // อัปเดต session/user เท่านั้น ไม่ต้อง refetch permissions
+          session.value = s
+          user.value    = s.user
         } else if (event === 'SIGNED_OUT') {
           _onSignOut()
         }
-        // TOKEN_REFRESHED: session อัปเดตแต่ permissions ไม่เปลี่ยน
       })
     } finally {
       loading.value   = false

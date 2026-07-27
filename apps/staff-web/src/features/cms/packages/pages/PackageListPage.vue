@@ -60,6 +60,30 @@ async function closePackage(id: string) {
   await packageStore.closePackage(id)
 }
 
+// ── Delete ────────────────────────────────────────────────────
+const deleteTarget = ref<TourPackage | null>(null)
+const deleting     = ref(false)
+const deleteToast  = ref<{ type: 'success' | 'error'; message: string } | null>(null)
+
+function openDelete(pkg: TourPackage) { deleteTarget.value = pkg }
+function closeDelete() { deleteTarget.value = null }
+
+async function confirmDelete() {
+  if (!deleteTarget.value) return
+  deleting.value = true
+  try {
+    await packageStore.deletePackage(deleteTarget.value.id)
+    closeDelete()
+    deleteToast.value = { type: 'success', message: 'ลบแพ็กเกจแล้ว' }
+    setTimeout(() => { deleteToast.value = null }, 3000)
+  } catch (e: any) {
+    deleteToast.value = { type: 'error', message: e.message ?? 'ลบไม่สำเร็จ' }
+    setTimeout(() => { deleteToast.value = null }, 3000)
+  } finally {
+    deleting.value = false
+  }
+}
+
 // ── Clone ─────────────────────────────────────────────────────
 const cloneTarget = ref<TourPackage | null>(null)
 const cloneForm   = ref({ departure_date: '', return_date: '', status: 'tentative' as string })
@@ -240,6 +264,10 @@ function showCloneToast(type: 'success' | 'error', message: string) {
                   class="btn btn-ghost btn-xs text-error"
                   @click="closePackage(pkg.id)"
                 >ปิด</button>
+                <button
+                  class="btn btn-ghost btn-xs text-error"
+                  @click="openDelete(pkg)"
+                >ลบ</button>
               </div>
             </td>
           </tr>
@@ -314,13 +342,46 @@ function showCloneToast(type: 'success' | 'error', message: string) {
     <div class="modal-backdrop" @click="closeClone" />
   </dialog>
 
-  <!-- Toast -->
+  <!-- Toast (clone) -->
   <div v-if="cloneToast" class="toast toast-top toast-end z-50">
     <div
       class="alert shadow-lg"
       :class="cloneToast.type === 'success' ? 'alert-success' : 'alert-error'"
     >
       <span>{{ cloneToast.message }}</span>
+    </div>
+  </div>
+
+  <!-- ── Delete Confirm Modal ──────────────────────────────── -->
+  <dialog class="modal" :class="{ 'modal-open': !!deleteTarget }">
+    <div class="modal-box max-w-sm space-y-3">
+      <h3 class="font-bold text-base">ยืนยันการลบแพ็กเกจ</h3>
+      <div v-if="deleteTarget" class="bg-base-200 rounded-lg px-4 py-3 text-sm space-y-0.5">
+        <div class="font-semibold">{{ deleteTarget.tour?.title_th ?? '-' }}</div>
+        <div class="text-base-content/60">{{ deleteTarget.name }}</div>
+        <div class="text-xs text-base-content/40 mt-1">
+          {{ formatDate(deleteTarget.departure_date) }} – {{ formatDate(deleteTarget.return_date) }}
+        </div>
+      </div>
+      <p class="text-sm text-base-content/60">แพ็กเกจจะถูกซ่อนจากระบบ (สามารถกู้คืนได้จาก DB)</p>
+      <div class="modal-action mt-2">
+        <button class="btn btn-ghost btn-sm" :disabled="deleting" @click="closeDelete">ยกเลิก</button>
+        <button class="btn btn-error btn-sm" :disabled="deleting" @click="confirmDelete">
+          <span v-if="deleting" class="loading loading-spinner loading-xs"></span>
+          ลบ
+        </button>
+      </div>
+    </div>
+    <div class="modal-backdrop" @click="closeDelete" />
+  </dialog>
+
+  <!-- Toast (delete) -->
+  <div v-if="deleteToast" class="toast toast-top toast-end z-50">
+    <div
+      class="alert shadow-lg"
+      :class="deleteToast.type === 'success' ? 'alert-success' : 'alert-error'"
+    >
+      <span>{{ deleteToast.message }}</span>
     </div>
   </div>
 </template>

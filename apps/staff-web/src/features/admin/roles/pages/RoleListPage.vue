@@ -8,8 +8,11 @@
 // ============================================================
 
 import { onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import RoleCard from '../components/RoleCard.vue'
 import { useRoles } from '../composables/useRoles'
+
+const router = useRouter()
 
 const {
   loading,
@@ -40,12 +43,24 @@ onMounted(() => init())
           กำหนดสิทธิ์การเข้าถึงระบบสำหรับแต่ละ Role
         </p>
       </div>
-      <button class="btn btn-primary btn-sm gap-1" @click="goToCreate">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-        </svg>
-        สร้าง Role ใหม่
-      </button>
+      <div class="flex gap-2">
+        <button
+          class="btn btn-ghost btn-sm gap-1"
+          @click="router.push({ name: 'admin-role-matrix' })"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 10h18M3 6h18M3 14h18M3 18h18"/>
+          </svg>
+          Permission Matrix
+        </button>
+        <button class="btn btn-primary btn-sm gap-1" @click="goToCreate">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          สร้าง Role ใหม่
+        </button>
+      </div>
     </div>
 
     <!-- Search bar -->

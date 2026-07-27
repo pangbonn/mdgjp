@@ -1,14 +1,10 @@
 // ============================================================
 // useNotifications.ts — Notification counts + Supabase Realtime
 // Staff Web — Tour Booking System
-//
-// ติดตาม:
-//   - สลิปรอตรวจ    (payments.approve)
-//   - จองรอชำระ     (bookings.read)
-//   - CS tickets    (chat.read)
 // ============================================================
 
-import { ref, computed, onUnmounted } from 'vue'
+import { ref, computed } from 'vue'
+import { defineStore } from 'pinia'
 import { supabase } from '@/lib/supabase'
 import { useAuthStore } from '@/stores/authStore'
 
@@ -20,7 +16,8 @@ export interface NotifItem {
   type:    'slip' | 'booking' | 'ticket'
 }
 
-export function useNotifications() {
+// Pinia store — singleton: subscribe ครั้งเดียวไม่ว่าจะใช้ใน component กี่ตัว
+export const useNotifications = defineStore('notifications', () => {
   const auth = useAuthStore()
 
   const slipCount    = ref(0)
@@ -113,27 +110,16 @@ export function useNotifications() {
     items.value = list
   }
 
-  // ── Realtime ─────────────────────────────────────────────
+  // ── Realtime (subscribe ครั้งเดียวเท่านั้น) ──────────────
   let channel: ReturnType<typeof supabase.channel> | null = null
 
   function subscribe() {
+    if (channel) return  // ป้องกัน subscribe ซ้ำ
     channel = supabase
       .channel('notif-counts')
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'payments' },
-        () => fetchCounts(),
-      )
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'bookings' },
-        () => fetchCounts(),
-      )
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'support_tickets' },
-        () => fetchCounts(),
-      )
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'payments' },        () => fetchCounts())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'bookings' },        () => fetchCounts())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'support_tickets' }, () => fetchCounts())
       .subscribe()
   }
 
@@ -144,7 +130,5 @@ export function useNotifications() {
     }
   }
 
-  onUnmounted(unsubscribe)
-
   return { total, slipCount, bookingCount, ticketCount, items, fetchCounts, subscribe, unsubscribe }
-}
+})

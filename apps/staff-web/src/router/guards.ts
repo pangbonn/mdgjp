@@ -21,6 +21,7 @@ import { useAuthStore }   from '@/stores/authStore'
 declare module 'vue-router' {
   interface RouteMeta {
     public?:             boolean   // true = เข้าได้โดยไม่ต้อง login (login page)
+    noLayout?:           boolean   // true = ไม่มี sidebar (print, voucher, callback)
     requiresAuth?:       boolean   // true = ต้อง login
     requiresStaff?:      boolean   // true = ต้องเป็น staff
     requiresPermission?: string    // permission code เช่น 'admin.manage_roles'
@@ -56,8 +57,7 @@ export function setupGuards(router: Router): void {
     if (to.meta.requiresPermission) {
       const hasPermission = authStore.permissions.includes(to.meta.requiresPermission)
       if (!hasPermission) {
-        // มี permission อื่น → ไปหน้าแรกที่เข้าได้
-        return { name: 'sales-dashboard' }
+        return { name: 'unauthorized' }
       }
     }
 
@@ -65,7 +65,7 @@ export function setupGuards(router: Router): void {
     if (to.meta.requiresAnyOf && to.meta.requiresAnyOf.length > 0) {
       const hasAny = to.meta.requiresAnyOf.some(p => authStore.permissions.includes(p))
       if (!hasAny) {
-        return { name: 'sales-dashboard' }
+        return { name: 'unauthorized' }
       }
     }
 

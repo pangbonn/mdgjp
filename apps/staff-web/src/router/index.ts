@@ -5,6 +5,7 @@ import { setupGuards } from './guards'
 // Admin: Roles
 const RoleListPage   = () => import('@/features/admin/roles/pages/RoleListPage.vue')
 const RoleEditorPage = () => import('@/features/admin/roles/pages/RoleEditorPage.vue')
+const RoleMatrixPage = () => import('@/features/admin/roles/pages/RoleMatrixPage.vue')
 
 // Admin: Staff
 const StaffListPage     = () => import('@/features/admin/staff/pages/StaffListPage.vue')
@@ -70,7 +71,9 @@ const ManifestPage        = () => import('@/features/ops/pages/ManifestPage.vue'
 const ProfilePage = () => import('@/features/profile/pages/ProfilePage.vue')
 
 // Auth
-const LoginPage = () => import('@/features/auth/pages/LoginPage.vue')
+const LoginPage        = () => import('@/features/auth/pages/LoginPage.vue')
+const AuthCallbackPage = () => import('@/features/auth/pages/AuthCallbackPage.vue')
+const UnauthorizedPage = () => import('@/features/auth/pages/UnauthorizedPage.vue')
 
 // ── Routes ─────────────────────────────────────────────────────
 const router = createRouter({
@@ -83,7 +86,6 @@ const router = createRouter({
       name:      'login',
       component: LoginPage,
       meta:      { public: true },
-      // ถ้า login แล้ว → ไปหน้าหลักเลย
       beforeEnter: (_to, _from, next) => {
         import('@/stores/authStore').then(({ useAuthStore }) => {
           const auth = useAuthStore()
@@ -91,6 +93,17 @@ const router = createRouter({
           else next()
         })
       },
+    },
+    {
+      path:      '/auth/callback',
+      name:      'auth-callback',
+      component: AuthCallbackPage,
+      meta:      { public: true, noLayout: true },
+    },
+    {
+      path:      '/unauthorized',
+      name:      'unauthorized',
+      component: UnauthorizedPage,
     },
 
     // ── Redirect root ─────────────────────────────────────────
@@ -143,6 +156,12 @@ const router = createRouter({
       path:      '/admin/roles',
       name:      'admin-roles',
       component: RoleListPage,
+      meta:      { requiresPermission: 'admin.manage_roles' },
+    },
+    {
+      path:      '/admin/roles/matrix',
+      name:      'admin-role-matrix',
+      component: RoleMatrixPage,
       meta:      { requiresPermission: 'admin.manage_roles' },
     },
     {

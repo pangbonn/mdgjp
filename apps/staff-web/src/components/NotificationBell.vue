@@ -9,14 +9,12 @@ import { useRouter } from 'vue-router'
 import { useNotifications } from '@/composables/useNotifications'
 
 const router = useRouter()
-const { total, items, fetchCounts, subscribe } = useNotifications()
+const { total, items } = useNotifications()
 
 const open    = ref(false)
 const bellRef = ref<HTMLElement | null>(null)
 
-onMounted(async () => {
-  await fetchCounts()
-  subscribe()
+onMounted(() => {
   window.addEventListener('click', onWindowClick)
 })
 

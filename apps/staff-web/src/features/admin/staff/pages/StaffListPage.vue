@@ -35,8 +35,8 @@ const {
 
 onMounted(() => init())
 
-function fullName(s: { first_name_th: string; last_name_th: string }) {
-  return `${s.first_name_th} ${s.last_name_th}`
+function fullName(s: { first_name_th: string | null; last_name_th: string | null }) {
+  return [s.first_name_th, s.last_name_th].filter(Boolean).join(' ') || '(ไม่มีชื่อ)'
 }
 </script>
 
@@ -145,7 +145,7 @@ function fullName(s: { first_name_th: string; last_name_th: string }) {
                     class="w-full h-full object-cover"
                   />
                   <span v-else class="text-sm font-semibold text-base-content/50">
-                    {{ staff.first_name_th.charAt(0) }}
+                    {{ staff.first_name_th?.charAt(0) ?? '?' }}
                   </span>
                 </div>
                 <div>
@@ -274,11 +274,11 @@ function fullName(s: { first_name_th: string; last_name_th: string }) {
           </button>
           <button
             class="btn btn-error"
-            :class="{ loading: suspendLoading }"
             :disabled="suspendLoading"
             @click="confirmSuspend"
           >
-            ระงับบัญชี
+            <span v-if="suspendLoading" class="loading loading-spinner loading-sm" />
+            <span>{{ suspendLoading ? 'กำลังระงับ...' : 'ระงับบัญชี' }}</span>
           </button>
         </div>
       </div>

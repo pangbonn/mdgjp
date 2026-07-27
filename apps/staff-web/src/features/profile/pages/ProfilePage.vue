@@ -50,16 +50,98 @@ const permissionGroups = computed(() => {
 
 const groupLabel: Record<string, string> = {
   admin:     'Admin',
-  bookings:  'Bookings',
-  payments:  'Payments',
-  finance:   'Finance',
-  content:   'Content (CMS)',
-  seats:     'Seats',
-  trips:     'Trips',
-  equipment: 'Equipment',
-  chat:      'CS / Chat',
-  packages:  'Packages',
-  reports:   'Reports',
+  bookings:  'การจอง',
+  payments:  'การชำระเงิน',
+  finance:   'การเงิน',
+  content:   'คอนเทนต์ (CMS)',
+  seats:     'ที่นั่ง',
+  trips:     'ทริป & ไกด์',
+  equipment: 'อุปกรณ์',
+  chat:      'CS / แชท',
+  tickets:   'CS / แชท',
+  packages:  'แพ็กเกจ',
+  reports:   'รายงาน',
+  tours:     'ทัวร์',
+}
+
+const groupColor: Record<string, string> = {
+  admin:     '#EF4444',
+  bookings:  '#F97316',
+  payments:  '#3B82F6',
+  finance:   '#06B6D4',
+  content:   '#EC4899',
+  seats:     '#8B5CF6',
+  trips:     '#EAB308',
+  equipment: '#22C55E',
+  chat:      '#6366F1',
+  tickets:   '#6366F1',
+  packages:  '#F97316',
+  reports:   '#14B8A6',
+  tours:     '#F97316',
+}
+
+const groupIcon: Record<string, string> = {
+  admin:     '⚙️',
+  bookings:  '📋',
+  payments:  '💳',
+  finance:   '💰',
+  content:   '✏️',
+  seats:     '🪑',
+  trips:     '🗺️',
+  equipment: '🎒',
+  chat:      '🎧',
+  tickets:   '🎧',
+  packages:  '📦',
+  reports:   '📊',
+  tours:     '🏔️',
+}
+
+function actionLabel(code: string): string {
+  const action = code.split('.')[1] ?? code
+  const map: Record<string, string> = {
+    read:            'ดู',
+    read_own:        'ดู (ของตัวเอง)',
+    create:          'สร้าง',
+    update:          'แก้ไข',
+    delete:          'ลบ',
+    manage:          'จัดการทั้งหมด',
+    approve:         'อนุมัติ',
+    reject:          'ปฏิเสธ',
+    refund:          'คืนเงิน',
+    refund_deposit:  'คืนมัดจำ',
+    handover:        'ส่งมอบ',
+    inspect:         'ตรวจสภาพ',
+    maintenance:     'แจ้งซ่อม',
+    checkin:         'เช็คอิน',
+    update_status:   'อัปเดตสถานะ',
+    incident:        'รายงานปัญหา',
+    gallery:         'อัปโหลดรูป',
+    announce:        'ส่งข้อความ',
+    assign_admin:    'จัดที่นั่ง',
+    respond:         'ตอบแชท',
+    assign:          'มอบหมาย Ticket',
+    export:          'Export',
+    read_reports:    'ดูรายงาน',
+    manage_expense:  'อนุมัติรายจ่าย',
+    manage_staff:    'จัดการ Staff',
+    manage_customers:'จัดการลูกค้า',
+    assign_roles:    'Assign Role',
+    manage_roles:    'จัดการ Role',
+    view_audit_log:  'ดู Audit Log',
+    system_settings: 'ตั้งค่าระบบ',
+    manage_tours:    'จัดการทัวร์',
+    manage_packages: 'จัดการแพ็กเกจ',
+    manage_equip:    'จัดการอุปกรณ์',
+    manage_banners:  'จัดการแบนเนอร์',
+    manage_coupons:  'จัดการคูปอง',
+    manage_blog:     'จัดการบทความ',
+    manage_faq:      'จัดการ FAQ',
+    manage_reviews:  'จัดการรีวิว',
+    manage_media:    'Media Library',
+    manage_vans:     'จัดการรถตู้',
+    manage_policies: 'Cancellation Policy',
+  }
+  return map[action] ?? action
 }
 
 // ── Init ──────────────────────────────────────────────────
@@ -302,18 +384,40 @@ const initials = computed(() => {
 
         <!-- Permissions grouped -->
         <div v-if="Object.keys(permissionGroups).length">
-          <div class="text-xs text-base-content/40 mb-2">Permissions ({{ auth.permissions.length }})</div>
-          <div class="space-y-2">
-            <div v-for="(perms, prefix) in permissionGroups" :key="prefix">
-              <div class="text-[10px] font-semibold text-base-content/40 uppercase tracking-wider mb-1">
-                {{ groupLabel[prefix] ?? prefix }}
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs text-base-content/40">สิทธิ์การเข้าถึง</span>
+            <span class="badge badge-sm badge-ghost font-mono">{{ auth.permissions.length }} สิทธิ์</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div
+              v-for="(perms, prefix) in permissionGroups"
+              :key="prefix"
+              class="rounded-xl border p-3 space-y-2"
+              :style="{ borderColor: (groupColor[prefix] ?? '#94a3b8') + '30', backgroundColor: (groupColor[prefix] ?? '#94a3b8') + '08' }"
+            >
+              <!-- Module header -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm">{{ groupIcon[prefix] ?? '🔧' }}</span>
+                  <span
+                    class="text-xs font-semibold"
+                    :style="{ color: groupColor[prefix] ?? '#64748b' }"
+                  >{{ groupLabel[prefix] ?? prefix }}</span>
+                </div>
+                <span
+                  class="text-[10px] font-mono px-1.5 py-0.5 rounded-full"
+                  :style="{ backgroundColor: (groupColor[prefix] ?? '#94a3b8') + '20', color: groupColor[prefix] ?? '#64748b' }"
+                >{{ perms.length }}</span>
               </div>
+              <!-- Actions -->
               <div class="flex flex-wrap gap-1">
                 <span
                   v-for="p in perms"
                   :key="p"
-                  class="badge badge-xs badge-ghost font-mono"
-                >{{ p }}</span>
+                  class="inline-flex items-center text-[11px] px-2 py-0.5 rounded-md font-medium"
+                  :style="{ backgroundColor: (groupColor[prefix] ?? '#94a3b8') + '15', color: (groupColor[prefix] ?? '#64748b') }"
+                  :title="p"
+                >{{ actionLabel(p) }}</span>
               </div>
             </div>
           </div>
